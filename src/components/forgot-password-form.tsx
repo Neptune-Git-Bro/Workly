@@ -21,26 +21,23 @@ export function ForgotPasswordForm() {
     setMessage("");
     try {
       if (step === "email") {
-        const result = await authClient.forgetPassword.emailOtp({ email: email.trim() });
-        if (result.error) throw new Error(result.error.message || "Could not send a reset code.");
+        await authClient.forgetPassword.emailOtp({ email: email.trim() });
         setStep("code");
         setMessage("If an account exists for that email, a password reset code has been sent.");
       } else if (step === "code") {
-        const result = await authClient.emailOtp.checkVerificationOtp({
+        await authClient.emailOtp.checkVerificationOtp({
           email: email.trim(),
           otp: code.trim(),
           type: "forget-password",
         });
-        if (result.error) throw new Error(result.error.message || "That code is invalid or expired.");
         setStep("password");
         setMessage("Code confirmed. Choose a new password.");
       } else {
-        const result = await authClient.emailOtp.resetPassword({
+        await authClient.emailOtp.resetPassword({
           email: email.trim(),
           otp: code.trim(),
           password,
         });
-        if (result.error) throw new Error(result.error.message || "Could not reset your password.");
         setMessage("Password updated. You can now sign in.");
         router.push("/login");
       }
