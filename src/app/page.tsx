@@ -59,7 +59,6 @@ export default function HomePage() {
   const [filter, setFilter] = useState("For you");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
-  const [savedReady, setSavedReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [searchVersion, setSearchVersion] = useState(0);
@@ -73,7 +72,7 @@ export default function HomePage() {
       if (!response.ok) return;
       const data = await response.json().catch(() => ({}));
       if (active) setSaved(Array.isArray(data.jobs) ? data.jobs.map((job: { id: string }) => job.id) : []);
-    }).catch(() => {}).finally(() => { if (active) setSavedReady(true); });
+    }).catch(() => {});
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     if (location.trim()) params.set("location", location.trim());
