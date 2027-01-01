@@ -50,6 +50,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         ON CONFLICT (post_id, user_id) DO NOTHING
         RETURNING id
       `;
+      if (like) {
+        const [post] = await ctx.sql`SELECT user_id FROM public.career_posts WHERE id = ${id} LIMIT 1`;
+        if (post && post.user_id !== ctx.user.id) await ctx.sql`INSERT INTO public.notifications (recipient_user_id, actor_user_id, type, entity_id) VALUES (${post.user_id}, ${ctx.user.id}, 'post_like', ${id})`;
+      }
       return Response.json({ liked: true, changed: Boolean(like) });
     }
     if (body.action === "comment") {
@@ -63,6 +67,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         RETURNING id, post_id, user_id, content, created_at
       `;
       if (!comment) return Response.json({ error: "Post not found." }, { status: 404 });
+      const [post] = await ctx.sql`SELECT user_id FROM public.career_posts WHERE id = ${id} LIMIT 1`;
+      if (post && post.user_id !== ctx.user.id) await ctx.sql`INSERT INTO public.notifications (recipient_user_id, actor_user_id, type, entity_id) VALUES (${post.user_id}, ${ctx.user.id}, 'post_comment', ${id})`;
       return Response.json({ comment: { ...comment, author_name: ctx.user.name, author_image: ctx.user.image, author_headline: null } }, { status: 201 });
     }
     return Response.json({ error: "Unsupported action." }, { status: 400 });
