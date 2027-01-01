@@ -1,29 +1,15 @@
-"use client";
+import { redirect } from "next/navigation";
+import { getAuth } from "@/lib/auth/server";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-export default function MyProfileRoute() {
-  const router = useRouter();
-  const [message, setMessage] = useState("Opening your profile…");
+export default async function MyProfileRoute() {
+  const { data: session } = await getAuth().getSession();
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/profile", { cache: "no-store" })
-      .then(async response => {
-        const data = await response.json().catch(() => ({}));
-        if (response.status === 401) {
-          router.replace("/login");
-          return;
-        }
-        if (!response.ok || !data.user?.id) throw new Error(data.error || "Your profile could not be opened.");
-        if (active) router.replace("/people/" + data.user.id);
-      })
-      .catch(error => {
-        if (active) setMessage(error instanceof Error ? error.message : "Your profile could not be opened.");
-      });
-    return () => { active = false; };
-  }, [router]);
+  if (!session?.user?.id) {
+    redirect("/login");
+  }
 
-  return <main className="my-profile-route"><p>{message}</p></main>;
+  redirect("/people/" + encodeURIComponent(session.user.id));
 }
