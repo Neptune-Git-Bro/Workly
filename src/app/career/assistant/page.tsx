@@ -8,11 +8,11 @@ type Message = { role: "user" | "model"; text: string; sources?: { title: string
 type Attachment = { name: string; text?: string; mime?: string; data?: string; size: number };
 
 const suggestions = [
-  "Help me plan my next career move.",
-  "Review my CV and suggest improvements.",
-  "Explain a programming concept step by step.",
-  "Prepare me for a job interview.",
-  "Write a professional email to a recruiter."
+  "My CV is getting cooked. Help me fix it.",
+  "I have an interview. Help me not fumble it.",
+  "Explain this code like I am new to it.",
+  "Help me figure out my next career move.",
+  "Write a message to a recruiter that sounds human."
 ];
 
 const allowedText = /\.(txt|md|csv)$/i;
@@ -43,7 +43,7 @@ function readAsDataUrl(file: File) {
 
 export default function CareerAssistantPage() {
   const [messages, setMessages] = useState<Message[]>([
-    { role: "model", text: "Hi, I'm WORKLY Assistant. Ask me anything or bring me something to work on. I can help with career tasks, writing, learning, coding, planning and more." }
+    { role: "model", text: "Yo. What are we sorting today? CVs, interviews, code, career plans or random questions. Bring the chaos." }
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -139,9 +139,9 @@ export default function CareerAssistantPage() {
       </header>
       <section className="assistant-layout">
         <div className="assistant-heading">
-          <p className="eyebrow">WORKLY AI</p>
-          <h1 className="page-title">WORKLY Assistant</h1>
-          <p className="muted assistant-lead">A practical AI workspace for your career, work, learning and everyday questions.</p>
+          <p className="eyebrow">THE WORK FRIEND</p>
+          <h1 className="page-title">What's the move?</h1>
+          <p className="muted assistant-lead">Less corporate waffle. More getting things done. CVs, interviews, code, plans and whatever else is on your plate.</p>
         </div>
         <div className="assistant-chat">
           <div className="assistant-messages" aria-live="polite">
@@ -168,7 +168,7 @@ export default function CareerAssistantPage() {
             {loading && <article className="assistant-message model"><span className="assistant-avatar"><Bot size={18} /></span><div className="assistant-bubble assistant-thinking">Working on it…</div></article>}
           </div>
           {messages.length === 1 && <div className="assistant-suggestions">
-            <p>Start with something</p>
+            <p>Pick your current headache</p>
             {suggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => sendMessage(undefined, suggestion)}>{suggestion}</button>)}
           </div>}
           {attachments.length > 0 && <div className="assistant-attachment-list">
@@ -176,7 +176,7 @@ export default function CareerAssistantPage() {
           </div>}
           {error && <p className="form-error" role="alert">{error}</p>}
           <form className="assistant-composer" onSubmit={sendMessage}>
-            <textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask WORKLY anything…" rows={3} maxLength={14000} disabled={loading} />
+            <textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder="Drop the question here…" rows={3} maxLength={14000} disabled={loading} />
             <div className="assistant-tools-row">
               <label>Response
                 <select value={assistantMode} onChange={(event) => setAssistantMode(event.target.value)} disabled={loading}>
@@ -196,7 +196,7 @@ export default function CareerAssistantPage() {
               <button type="submit" disabled={loading || (!input.trim() && !attachments.length)} aria-label="Send message"><Send size={19} /> Send</button>
             </div>
           </form>
-          <p className="assistant-disclaimer">Supports TXT, Markdown, CSV, PDF and common image files up to 5 MB each. Web search uses Gemini grounding when available. Review important details before using AI generated content.</p>
+          <p className="assistant-disclaimer">Files: TXT, Markdown, CSV, PDF and common images, up to 5 MB each. Turn on web search when you need sources. Double-check important stuff before acting on it.</p>
         </div>
       </section>
     </main>
