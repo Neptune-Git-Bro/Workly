@@ -30,7 +30,7 @@ export async function GET() {
 
     return Response.json({
       profile: profile ?? null,
-      user: { name: context.user.name, email: context.user.email, image: context.user.image },
+      user: { id: context.user.id, name: context.user.name, email: context.user.email, image: context.user.image },
     });
   } catch {
     return Response.json({ error: "We couldn't load your profile. Please try again." }, { status: 500 });
