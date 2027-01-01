@@ -144,3 +144,10 @@ button { cursor: pointer; }
   .mobile-nav a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 9px; text-decoration: none; }
   .mobile-nav a.active { color: var(--brand); }
 }
+
+.theme-control { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-muted); }
+.theme-option { width: 29px; height: 29px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: var(--text-muted); }
+.theme-option:hover { color: var(--text); }
+.theme-option.is-active { background: var(--surface); color: var(--brand); box-shadow: 0 1px 3px rgba(15,23,42,.09); }
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-soft); font-size: 12px; }
+.notice button { border: 0; background: transparent; color: var(--text-muted); font-size: 19px; line-height: 1; }
