@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AppNavigation } from "@/components/app-navigation";
 
 type Person={id:string;name:string;image:string|null;username:string|null;headline:string|null;bio:string|null;location:string|null;account_type:string;is_following:boolean};
 type Comment={id:string;post_id:string;user_id:string;content:string;created_at:string;author_name:string;author_image:string|null;author_headline:string|null};
@@ -34,7 +35,7 @@ export default function NetworkPage(){
  async function addComment(event:FormEvent,postId:string){event.preventDefault();const content=commentDrafts[postId]?.trim();if(!content||commentBusy)return;setCommentBusy(postId);try{const response=await fetch(`/api/network/posts/${postId}/engagement`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"comment",content})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Could not add comment.");setComments(current=>({...current,[postId]:[...(current[postId]||[]),data.comment]}));setPosts(current=>current.map(p=>p.id===postId?{...p,comments_count:p.comments_count+1}:p));setCommentDrafts(current=>({...current,[postId]:""}));}catch(e){setNotice(e instanceof Error?e.message:"Could not add comment.");}finally{setCommentBusy("");}}
  async function searchPeople(event:FormEvent){event.preventDefault();try{await loadPeople();}catch(e){setNotice(e instanceof Error?e.message:"Search failed.");}}
  return <main className="network-page">
-  <header className="employer-topbar"><Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY"/></Link><div className="dashboard-actions"><Link className="employer-back" href="/career">My career</Link><Link className="employer-back" href="/">Find jobs</Link></div></header>
+  <AppNavigation />
   <div className="network-layout">
    <div className="network-intro"><p className="eyebrow">WORKLY COMMUNITY</p><h1 className="page-title">Build your professional network.</h1><p className="muted">Connect with people, share what you're working on and discover new opportunities.</p></div>
    <div className="network-tabs"><button className={tab==="feed"?"active":""} onClick={()=>setTab("feed")}>Community feed</button><button className={tab==="people"?"active":""} onClick={()=>setTab("people")}>Discover people</button></div>
