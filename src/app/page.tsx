@@ -111,11 +111,12 @@ export default function HomePage() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "AI search is unavailable right now.");
-      if (typeof data.keywords === "string") setQuery(data.keywords);
-      if (typeof data.location === "string" && data.location) setLocation(data.location);
+      const filters = data.filters || {};
+      if (typeof filters.keywords === "string") setQuery(filters.keywords);
+      if (typeof filters.location === "string" && filters.location) setLocation(filters.location);
       setAiFilters({
-        workplace: typeof data.workplace === "string" ? data.workplace : "",
-        employment: typeof data.employment === "string" ? data.employment : "",
+        workplace: typeof filters.workplace === "string" ? filters.workplace : "",
+        employment: typeof filters.employment === "string" ? filters.employment : "",
       });
       setFilter("For you");
       setSearchVersion((value) => value + 1);
@@ -194,6 +195,7 @@ export default function HomePage() {
               <button className="ai-search-button" onClick={searchWithAI} disabled={aiLoading}>{aiLoading ? "Understanding…" : "AI search"}</button>
             </div>
           </section>
+          {aiMessage && <p className="ai-search-message" role="status">{aiMessage}</p>}
 
           {notice && <div className="notice" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss message">×</button></div>}
 
