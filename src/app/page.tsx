@@ -51,7 +51,11 @@ export default function HomePage() {
     const text = `${job.role} ${job.company} ${job.tags.join(" ")} ${job.location}`.toLowerCase();
     const matchesQuery = !query.trim() || text.includes(query.toLowerCase());
     const matchesLocation = !location.trim() || job.location.toLowerCase().includes(location.toLowerCase());
-    const matchesFilter = filter !== "Remote" || job.location.toLowerCase().includes("remote");
+    const matchesFilter =
+      filter === "Remote" ? job.location.toLowerCase().includes("remote") :
+      filter === "Full-time" ? job.type === "Full-time" :
+      filter === "Internship" ? job.type === "Internship" :
+      true;
     return matchesQuery && matchesLocation && matchesFilter;
   }), [query, location, filter]);
 
@@ -136,7 +140,7 @@ export default function HomePage() {
               <button key={item} className={`filter-chip ${filter === item ? "selected" : ""}`} onClick={() => setFilter(item)}>{item}</button>
             ))}
           </div>
-          <div className="job-list">
+          <p className="muted" style={{ fontSize: 10, margin: "10px 0 0" }}>Illustrative preview listings. Live employer-published vacancies will be connected in the marketplace build.</p>\n          <div className="job-list">
             {visibleJobs.length ? visibleJobs.map((job) => (
               <article className="job-card" key={job.id}>
                 <div className="company-logo">{job.initials}</div>
