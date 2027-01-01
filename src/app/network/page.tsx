@@ -3,7 +3,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AppNavigation } from "@/components/app-navigation";
 
 type Person={id:string;name:string;image:string|null;username:string|null;headline:string|null;bio:string|null;location:string|null;account_type:string;is_following:boolean};
 type Comment={id:string;post_id:string;user_id:string;content:string;created_at:string;author_name:string;author_image:string|null;author_headline:string|null};
