@@ -18,7 +18,8 @@ export async function POST(request: Request) {
     const sql = neon(url);
     const [person] = await sql`SELECT user_id FROM public.profiles WHERE user_id = ${userId} AND profile_visibility = 'public' LIMIT 1`;
     if (!person) return Response.json({ error: "This profile is not available to follow." }, { status: 404 });
-    await sql`INSERT INTO public.profile_follows (follower_user_id, followed_user_id) VALUES (${session.user.id}, ${userId}) ON CONFLICT DO NOTHING`;
+    const [follow] = await sql`INSERT INTO public.profile_follows (follower_user_id, followed_user_id) VALUES (${session.user.id}, ${userId}) ON CONFLICT DO NOTHING RETURNING follower_user_id`;
+    if (follow) await sql`INSERT INTO public.notifications (recipient_user_id, actor_user_id, type) VALUES (${userId}, ${session.user.id}, 'follow')`;
     return Response.json({ following: true });
   } catch {
     return Response.json({ error: "We couldn't follow this professional." }, { status: 500 });
