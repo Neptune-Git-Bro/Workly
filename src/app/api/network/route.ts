@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const sql = neon(url);
     const query = new URL(request.url).searchParams.get("q")?.trim().slice(0, 80) || "";
     const people = await sql`
-      SELECT u.id, u.name, u.image, p.username, p.headline, p.bio, p.location, p.account_type,
+      SELECT u.id, u.name, COALESCE(p.avatar_url, u.image) AS image, p.username, p.headline, p.bio, p.location, p.account_type,
         EXISTS(SELECT 1 FROM public.profile_follows f WHERE f.follower_user_id = ${session.user.id} AND f.followed_user_id = u.id) AS is_following
       FROM public.profiles p
       JOIN neon_auth."user" u ON u.id = p.user_id
