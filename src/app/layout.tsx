@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Providers } from "@/components/providers";
 import { WorklyAiLauncher } from "@/components/workly-ai-launcher";
+import { AppNavigation } from "@/components/app-navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Providers>{children}<WorklyAiLauncher /></Providers>
+        <Providers><AppNavigation />{children}<WorklyAiLauncher /></Providers>
       </body>
     </html>
   );
