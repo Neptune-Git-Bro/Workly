@@ -35,26 +35,33 @@ export async function POST(request: Request) {
     if (!apiKey) return Response.json({ error: "The career assistant is not configured yet. Please try again later." }, { status: 503 });
     if (!databaseUrl) return Response.json({ error: "Profile information is temporarily unavailable." }, { status: 503 });
 
-    const sql = neon(databaseUrl);
-    const [profile] = await sql`
-      SELECT account_type, headline, bio, location, website_url
-      FROM public.profiles
-      WHERE user_id = ${session.user.id}
-      LIMIT 1
-    `;
-
-    const profileContext = profile
-      ? JSON.stringify({
+    let profileContext = "Profile details are unavailable. Ask the user to share relevant details when needed.";
+    try {
+      const sql = neon(databaseUrl);
+      const [profile] = await sql`
+        SELECT account_type, headline, bio, location, website_url
+        FROM public.profiles
+        WHERE user_id = ${session.user.id}
+        LIMIT 1
+      `;
+      if (profile) {
+        profileContext = JSON.stringify({
           accountType: profile.account_type,
           headline: profile.headline,
           bio: profile.bio,
           location: profile.location,
           portfolio: profile.website_url
-        })
-      : "No profile details have been added yet.";
+        });
+      } else {
+        profileContext = "No profile details have been added yet.";
+      }
+    } catch (profileError) {
+      console.error("Career assistant profile context unavailable:", profileError instanceof Error ? profileError.message : "Unknown profile error");
+    }
 
     const systemInstruction = `You are WORKLY Career Assistant, a practical and supportive career coach inside a global jobs marketplace.
 Help users with: improving their professional profile, understanding job descriptions and requirements, interview preparation, CV and cover-letter wording, career planning, and workplace communication.
+For CV requests, explain that you can review, rewrite, structure, and tailor CV content. If the user has not supplied their CV text or a readable attachment, ask them to paste the CV or provide its content before making specific edits. You cannot directly modify a file unless an editing or document tool is explicitly available. Offer a clean, copy-ready revised version when they provide the content.
 Use clear, direct language. Give actionable steps and examples. Ask one focused follow-up question only when needed.
 When editing a CV or cover letter, never invent experience, qualifications, employers, dates, achievements, or skills. Help the user describe their real experience honestly.
 When explaining a job, distinguish stated requirements from your suggestions. Do not claim a job is genuine or guarantee hiring outcomes.
@@ -80,8 +87,10 @@ Keep answers focused and readable. Avoid generic motivational filler.`;
     });
 
     if (!response.ok) {
+      const providerMessage = await response.text().catch(() => "");
+      console.error("Gemini career assistant failed:", response.status, providerMessage.slice(0, 500));
       if (response.status === 429) return Response.json({ error: "The assistant is busy. Please wait a moment and try again." }, { status: 429 });
-      console.error("Gemini career assistant failed:", response.status);
+      if (response.status === 401 || response.status === 403) return Response.json({ error: "The AI service rejected its server credentials. Please contact WORKLY support." }, { status: 502 });
       return Response.json({ error: "The assistant could not answer right now. Please try again." }, { status: 502 });
     }
 
