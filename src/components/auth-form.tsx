@@ -44,7 +44,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         await authClient.emailOtp.verifyEmail({ email: email.trim(), otp: code.trim() });
         await ensureProfile(accountType);
         setMessage("Email verified. Your WORKLY account is ready.");
-        router.push("/");
+        router.push("/onboarding");
         router.refresh();
         return;
       }
@@ -63,7 +63,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           password,
         });
         await ensureProfile("job-seeker");
-        router.push("/");
+        router.push("/onboarding");
         router.refresh();
       }
     } catch (err) {
