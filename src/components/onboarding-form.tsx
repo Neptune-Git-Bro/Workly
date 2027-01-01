@@ -82,7 +82,7 @@ export function OnboardingForm() {
   return (
     <main className="onboarding-page">
       <header className="onboarding-topbar">
-        <Link href="/" className="onboarding-brand"><span>W</span> WORKLY</Link>
+        <Link href="/" className="onboarding-brand"><img src="/workly-logo.jpg" alt="WORKLY" /></Link>
         <div className="onboarding-top-actions"><span className="onboarding-step">Profile setup</span><ThemeToggle /></div>
       </header>
       <div className="onboarding-layout">

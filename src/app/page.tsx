@@ -72,8 +72,7 @@ export default function HomePage() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="WORKLY home">
-          <span className="brand-mark">W</span>
-          WORKLY
+          <img className="brand-image" src="/workly-logo.jpg" alt="WORKLY" />
         </a>
         <label className="top-search">
           <Search size={16} />

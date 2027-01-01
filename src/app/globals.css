@@ -165,3 +165,7 @@ button { cursor: pointer; }
 .panel{padding:19px}.panel-title{font-size:16px}.opportunity-item strong{font-size:14px}.opportunity-item span{font-size:13px}.stat-row{font-size:13px}.stat-row strong{font-size:14px}
 .notice{font-size:14px;padding:13px 15px}.footer-note{font-size:12px}
 @media(max-width:700px){.top-search input{font-size:14px}.workspace{padding-top:24px}.job-card{padding:16px}.job-title{font-size:16px}.job-meta{font-size:12px}.mobile-nav a{font-size:11px}.hero-panel{padding:21px}.hero-panel h2{font-size:23px}.hero-panel p{font-size:15px}}
+
+/* Official WORKLY logo */
+.brand-image{display:block;width:112px;height:58px;object-fit:contain;background:#fff;border-radius:8px}.brand{gap:0}
+@media(max-width:700px){.brand-image{width:91px;height:49px}}
