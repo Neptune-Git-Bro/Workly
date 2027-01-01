@@ -8,12 +8,14 @@ export const dynamic = "force-dynamic";
 type ChatMessage = { role: "user" | "model"; text: string };
 
 export async function POST(request: Request) {
+  let stage = "authentication";
   try {
     const { data: session } = await getAuth().getSession();
     if (!session?.user) {
       return Response.json({ error: "Sign in to use the WORKLY career assistant." }, { status: 401 });
     }
 
+    stage = "request validation";
     const body = await request.json().catch(() => ({}));
     const message = typeof body.message === "string" ? body.message.trim().slice(0, 14000) : "";
     if (message.length < 2) {
@@ -29,11 +31,13 @@ export async function POST(request: Request) {
         })
       : [];
 
+    stage = "Cloudflare configuration";
     const env = getCloudflareContext().env as Record<string, string | undefined>;
     const apiKey = env.GEMINI_API_KEY;
     const databaseUrl = env.DATABASE_URL;
     if (!apiKey) return Response.json({ error: "The AI service is not configured yet. Please try again later." }, { status: 503 });
 
+    stage = "optional profile lookup";
     let profileContext = "Profile details are unavailable. Ask the user to share relevant details when needed.";
     if (databaseUrl) {
       try {
@@ -91,6 +95,7 @@ Be clear, practical, accurate, supportive, and concise. Avoid generic motivation
       { role: "user", parts: [{ text: `My WORKLY profile context (may be incomplete): ${profileContext}\n\nMy request: ${message}` }] }
     ];
 
+    stage = "Gemini API request";
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
@@ -107,9 +112,10 @@ Be clear, practical, accurate, supportive, and concise. Avoid generic motivation
       console.error("Gemini career assistant failed:", response.status, providerMessage.slice(0, 500));
       if (response.status === 429) return Response.json({ error: "The assistant is busy. Please wait a moment and try again." }, { status: 429 });
       if (response.status === 401 || response.status === 403) return Response.json({ error: "The AI service rejected its server credentials. Please contact WORKLY support." }, { status: 502 });
-      return Response.json({ error: "The assistant could not answer right now. Please try again." }, { status: 502 });
+      return Response.json({ error: `Gemini could not process the request (HTTP ${response.status}). Please check the AI service configuration and quota.` }, { status: 502 });
     }
 
+    stage = "Gemini response parsing";
     const data = await response.json();
     const reply = data?.candidates?.[0]?.content?.parts
       ?.map((part: { text?: string }) => part.text || "")
@@ -119,7 +125,13 @@ Be clear, practical, accurate, supportive, and concise. Avoid generic motivation
     if (!reply) return Response.json({ error: "The assistant returned an empty answer. Please try again." }, { status: 502 });
     return Response.json({ reply });
   } catch (error) {
-    console.error("Career assistant error:", error instanceof Error ? error.message : "Unknown error");
-    return Response.json({ error: "The career assistant is temporarily unavailable." }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "Unknown error";
+    console.error("Career assistant failed at stage:", stage, detail);
+    const timedOut = error instanceof Error && (error.name === "TimeoutError" || /timed out|timeout/i.test(error.message));
+    return Response.json({
+      error: timedOut
+        ? "The AI request timed out while contacting Gemini. Please try again."
+        : `The assistant failed during ${stage}. Please try again.`
+    }, { status: 500 });
   }
 }
