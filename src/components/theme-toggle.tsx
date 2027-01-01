@@ -1,25 +1,30 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <button
-      type="button"
-      className="workly-theme-button"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      title={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={() => setTheme(dark ? "light" : "dark")}
-      disabled={!mounted}
-    >
-      {dark ? <Sun size={18} /> : <Moon size={18} />}
-    </button>
+    <label className="workly-theme-select-wrap" aria-label="Choose appearance">
+      <span className="workly-theme-select-icon" aria-hidden="true">
+        {theme === "dark" ? <Moon size={16} /> : theme === "light" ? <Sun size={16} /> : <Monitor size={16} />}
+      </span>
+      <select
+        className="workly-theme-select"
+        aria-label="Theme"
+        value={mounted ? (theme || "system") : "system"}
+        onChange={(event) => setTheme(event.target.value)}
+        disabled={!mounted}
+      >
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
   );
 }
