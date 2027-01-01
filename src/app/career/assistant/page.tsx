@@ -38,7 +38,7 @@ export default function CareerAssistantPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
-          history: nextMessages.slice(-8, -1).map(({ role, text: content }) => ({ role, text: content }))
+          history: nextMessages.slice(1, -1).slice(-8).map(({ role, text: content }) => ({ role, text: content }))
         })
       });
       const data = await response.json().catch(() => ({}));
@@ -86,7 +86,7 @@ export default function CareerAssistantPage() {
             <textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask about your CV, an interview, a job or your career…" rows={2} maxLength={2000} disabled={loading} />
             <button type="submit" disabled={loading || !input.trim()} aria-label="Send message"><Send size={19} /> Send</button>
           </form>
-          <p className="assistant-disclaimer">AI can make mistakes. Check important details before using them in an application.</p>
+          <p className="assistant-disclaimer">AI can make mistakes. Check important details before using them in an application. Your profile details may be used to tailor replies. Chats are not saved to your WORKLY account.</p>
         </div>
       </section>
     </main>
