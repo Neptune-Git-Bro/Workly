@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76" fill="none">
+  <g transform="translate(4 7)">
+    <path d="M4 3h17l17 29-10 17L4 3Z" fill="#142D59"/>
+    <path d="M28 3h18l31 51H59L28 3Z" fill="#2563EB"/>
+    <path d="M54 3h18L55 31 45 15 54 3Z" fill="#142D59"/>
+    <path d="M78 3h18L67 54 57 37 78 3Z" fill="#2563EB"/>
+    <path d="M36 44l10 17-10 15-10-15 10-17Z" fill="#142D59" transform="translate(0 -7)"/>
+  </g>
+  <text x="112" y="51" fill="#142D59" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="800" letter-spacing="1.2">WORKLY</text>
+</svg>
