@@ -26,7 +26,7 @@ export default function JobDetailPage(){
   return `${job.salary_currency} ${job.salary_min!=null?fmt(job.salary_min):"—"} to ${job.salary_max!=null?fmt(job.salary_max):"—"}`;
  }
  return <main className="detail-page">
-  <header className="employer-topbar"><Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY"/></Link><Link href="/" className="employer-back">Back to jobs</Link></header>
+  
   <div className="detail-layout">
    {loading?<div className="detail-card">Loading job details…</div>:error?<div className="detail-card"><h1>Job unavailable</h1><p className="muted">{error}</p><Link href="/">Return to jobs</Link></div>:job&&<>
     <article className="detail-card">
