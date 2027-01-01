@@ -37,6 +37,7 @@ async function prepareAvatar(file: File): Promise<string> {
 export function OnboardingForm() {
   const router = useRouter();
   const [name, setName] = useState("");
+  const [userId, setUserId] = useState("");
   const [email, setEmail] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [headline, setHeadline] = useState("");
@@ -62,6 +63,7 @@ export function OnboardingForm() {
         }
         if (!response.ok) throw new Error(data.error || "Could not load your profile.");
         if (!active) return;
+        setUserId(data.user?.id || "");
         setName(data.user?.name || "Welcome to WORKLY");
         setEmail(data.user?.email || "");
         setProfile(data.profile);
@@ -115,7 +117,7 @@ export function OnboardingForm() {
     <main className="onboarding-page">
       <header className="onboarding-topbar">
         <Link href="/" className="onboarding-brand"><img src="/workly-logo.jpg" alt="WORKLY" /></Link>
-        <div className="onboarding-top-actions"><span className="onboarding-step">Profile setup</span><ThemeToggle /></div>
+        <div className="onboarding-top-actions">{userId && <Link className="onboarding-step" href={`/people/${userId}`}>View saved profile</Link>}<span className="onboarding-step">Profile setup</span><ThemeToggle /></div>
       </header>
       <div className="onboarding-layout">
         <section className="onboarding-main">
@@ -183,6 +185,15 @@ export function OnboardingForm() {
 
         <aside className="onboarding-aside">
           <div className="onboarding-aside-icon"><Globe2 size={24} /></div>
+          <div className="profile-live-preview">
+            <div className="onboarding-avatar" style={{ overflow: "hidden", padding: 0, marginBottom: 12 }}>{avatarUrl ? <img src={avatarUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : name.slice(0, 1).toUpperCase() || "W"}</div>
+            <strong>{name || "Your name"}</strong>
+            <p>{headline || "Your professional headline will appear here."}</p>
+            {location && <small>{location}</small>}
+            {bio && <p>{bio}</p>}
+            {websiteUrl && <small>{websiteUrl}</small>}
+            <span className="profile-preview-label">LIVE PREVIEW</span>
+          </div>
           <h2>Your next opportunity starts with being seen.</h2>
           <p>A complete profile helps other professionals understand your background and helps you present yourself clearly.</p>
           <div className="onboarding-benefit"><CheckCircle2 size={18} /><span>Showcase your professional identity</span></div>
