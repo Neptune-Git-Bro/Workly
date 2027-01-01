@@ -42,7 +42,7 @@ export function AppNavigation() {
   useEffect(() => { setMenuOpen(false); }, [pathname]);
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
   const parts = pathname.split("/").filter(Boolean);
-  const currentLabel = parts.length === 0 ? "Find jobs" : (routeNames[parts[parts.length - 1]] || (parts[0] === "people" ? "Professional profile" : parts[parts.length - 1].replace(/-/g," ")));
+  const currentLabel = parts.length === 0 ? "Find jobs" : pathname === "/employer/jobs/new" ? "Post a job" : parts[0] === "people" ? "Professional profile" : parts[0] === "jobs" ? "Job details" : (routeNames[parts[parts.length - 1]] || parts[parts.length - 1].replace(/-/g," "));
   const showTrail = pathname !== "/login" && pathname !== "/signup";
   const ownProfileHref = "/profile";
 
