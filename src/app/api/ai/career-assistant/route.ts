@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json().catch(() => ({}));
-    const message = typeof body.message === "string" ? body.message.trim().slice(0, 2000) : "";
+    const message = typeof body.message === "string" ? body.message.trim().slice(0, 14000) : "";
     if (message.length < 2) {
       return Response.json({ error: "Enter a question or describe what you need help with." }, { status: 400 });
     }
