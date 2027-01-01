@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2, Camera, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ProfileDetailsEditor } from "@/components/profile-details-editor";
 
 type Profile = {
   account_type: "job-seeker" | "employer";
@@ -177,6 +178,7 @@ export function OnboardingForm() {
               </div>
             </form>
           )}
+          {!loading && <ProfileDetailsEditor />}
         </section>
 
         <aside className="onboarding-aside">
