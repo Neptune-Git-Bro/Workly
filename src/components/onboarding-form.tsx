@@ -4,7 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2, Camera, X } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { ProfileDetailsEditor } from "@/components/profile-details-editor";
 import { AppNavigation } from "@/components/app-navigation";
 
@@ -119,7 +118,7 @@ export function OnboardingForm() {
       <AppNavigation />
       <div className="onboarding-layout">
         <section className="onboarding-main">
-          <Link href="/" className="onboarding-back"><ArrowLeft size={17} /> Back to home</Link>
+          <div className="onboarding-page-links"><Link href="/" className="onboarding-back"><ArrowLeft size={17} /> Back to jobs</Link>{userId && <Link href={"/people/" + userId} className="onboarding-back">View saved profile</Link>}</div>
           <p className="onboarding-eyebrow">LET'S GET YOU STARTED</p>
           <h1>Build your professional profile.</h1>
           <p className="onboarding-lead">Give people and opportunities a clear picture of who you are. You can update these details anytime.</p>
@@ -171,7 +170,7 @@ export function OnboardingForm() {
               </div>
 
               {error && <p className="onboarding-alert error" role="alert">{error}</p>}
-              {success && <p className="onboarding-alert success" role="status"><CheckCircle2 size={17} />{success}</p>}
+              {success && <div className="onboarding-alert success" role="status"><CheckCircle2 size={17} /><span>{success} {userId && <Link href={"/people/" + userId}>View your saved profile</Link>}</span></div>}
               <div className="onboarding-actions">
                 <button className="onboarding-save" type="submit" disabled={saving || loading}>{saving ? "Saving profile…" : "Save and continue"}</button>
                 <button className="onboarding-skip" type="button" onClick={() => router.push("/")}>I'll do this later</button>
