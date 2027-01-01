@@ -52,6 +52,7 @@ export function AppNavigation() {
         <Link href="/" className="workly-nav-brand" aria-label="WORKLY home"><img src="/workly-logo.jpg" alt="WORKLY" /><span>WORKLY</span></Link>
         <nav className="workly-nav-links" aria-label="Main navigation">
           {links.map(({ label, href }) => <Link key={href} href={href} className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined}>{label}</Link>)}
+          <div className="workly-nav-theme"><span>Theme</span><ThemeToggle /></div>
         </nav>
         <div className="workly-nav-actions">
           {account ? (
@@ -60,7 +61,6 @@ export function AppNavigation() {
               <span className="workly-nav-profile-label">My profile</span>
             </Link>
           ) : <><Link className="workly-nav-signin" href="/login">Sign in</Link><Link className="workly-nav-join" href="/signup">Join WORKLY</Link></>}
-          <div className="workly-nav-theme"><span>Theme</span><ThemeToggle /></div>
           <button className="workly-nav-menu-button" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="workly-mobile-menu" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? <X size={22}/> : <Menu size={22}/>}</button>
         </div>
         {menuOpen && <nav className="workly-mobile-menu" id="workly-mobile-menu" aria-label="Mobile navigation">
