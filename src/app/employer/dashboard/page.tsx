@@ -64,7 +64,7 @@ export default function EmployerDashboard(){
   finally{setBusy("");}
  }
  return <main className="employer-page">
-  <header className="employer-topbar"><Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY"/></Link><div className="dashboard-actions"><Link href="/" className="employer-back">View marketplace</Link><Link href="/employer/jobs/new" className="dashboard-create">Post a job</Link></div></header>
+  
   <section className="dashboard-layout">
    <p className="eyebrow">EMPLOYER WORKSPACE</p><h1 className="page-title">Manage your vacancies</h1><p className="muted dashboard-lead">Review your listings and keep track of applications.</p>
    {error&&<p className="form-error">{error}</p>}
