@@ -2,56 +2,92 @@
 
 **Where talent meets opportunity.**
 
-WORKLY is a global professional ecosystem combining job discovery, professional networking, employer tools, and Gemini-powered career intelligence.
+WORKLY is a global job marketplace and professional networking platform built to help people discover opportunities, connect with professionals, and manage their careers.
 
-## Project status
+**Live app:** https://workly.rulemoni8.workers.dev/  
+**Repository:** https://github.com/Neptune-Git-Bro/Workly
 
-The initial application foundation is being built for the Gemini New Year Virtual Hackathon. Features will be implemented incrementally and documented as they become functional.
+## What WORKLY offers
 
-## Stack
+### Job discovery
+- Browse published job opportunities.
+- Search by role, company, skills, and location.
+- Filter by workplace and employment type.
+- Use natural-language AI search to turn a prompt into job filters.
 
-- Next.js App Router
-- React and TypeScript
+### For job seekers
+- Create a professional profile.
+- Save jobs and keep them saved across sessions.
+- Apply to opportunities and track application statuses.
+- View recommended jobs based on profile information.
+- Connect with other professionals through the community feed.
+
+### For employers
+- Publish and manage job listings.
+- Review applications and applicant details.
+- Update application statuses.
+- Close or reopen vacancies.
+
+### Career assistant
+WORKLY includes a Gemini-powered assistant for career guidance, writing, learning, research, and development questions. It can also work with supported text and document attachments and provide web-grounded answers when search is enabled.
+
+AI features are designed to assist users. Hiring decisions remain with people.
+
+## Technology
+
+- Next.js 16 and React
+- TypeScript
 - Tailwind CSS
-- Cloudflare Workers with the OpenNext adapter
-- PostgreSQL with Drizzle ORM (planned)
-- Google Gemini API (planned)
+- Neon PostgreSQL and Neon Auth
+- Google Gemini API
+- Cloudflare Workers
+- OpenNext for Cloudflare
 
-## Local development
+## Running locally
+
+1. Clone the repository.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Configure the required environment variables in `.env.local`. Keep credentials private and never commit secrets.
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open http://localhost:3000.
+
+## Cloudflare
+
+WORKLY is deployed on Cloudflare Workers using OpenNext.
+
+Useful commands:
 
 ```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Environment variables
-
-Copy `.env.example` to `.env.local` and provide values as integrations are added. Never commit secrets.
-
-## Product principles
-
-- Global by design: countries, currencies, time zones, and remote-work eligibility.
-- Accessible, responsive interfaces.
-- Light, dark, and system theme support.
-- Human-led hiring decisions.
-- Secure server-side integrations and evidence-based AI assistance.
-
-## Cloudflare deployment
-
-WORKLY is configured for Cloudflare Workers using the OpenNext adapter.
-
-```bash
-npm install
 npm run cf:build
 npm run cf:preview
-```
-
-To deploy from an authenticated environment:
-
-```bash
 npm run cf:deploy
 ```
 
-The Cloudflare Worker is named `workly`. Generated build output and local secrets are excluded from Git.
+Deployment requires the appropriate Cloudflare configuration and credentials.
+
+## Project principles
+
+- Make opportunities easier to discover.
+- Support both job seekers and employers.
+- Make professional networking part of the job-search experience.
+- Keep interfaces responsive and accessible.
+- Protect user data and keep API credentials on the server.
+- Use AI to support people, not replace human judgement.
+
+## Hackathon project
+
+WORKLY is being developed for the **Gemini New Year Virtual Hackathon**. Gemini powers natural-language job search and the career assistant.
+
+## Contributing
+
+Issues and constructive feedback are welcome. If you would like to contribute, open an issue to discuss the change before submitting a pull request.
