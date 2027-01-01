@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { AppNavigation } from "@/components/app-navigation";
 
 type Profile = {
   id: string; name: string; image: string | null; account_type: string; username: string | null;
@@ -73,10 +74,7 @@ export default function ProfessionalProfilePage() {
 
   return (
     <main className="public-profile-page">
-      <header className="employer-topbar">
-        <Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY" /></Link>
-        <div className="dashboard-actions"><Link href="/network" className="employer-back">My network</Link><Link href="/career" className="employer-back">My career</Link></div>
-      </header>
+      <AppNavigation />
       <div className="public-profile-layout">
         {loading ? <div className="panel">Loading profile…</div> : profile ? <>
           <section className="public-profile-card">
