@@ -105,6 +105,7 @@ export default function HomePage() {
           <input aria-label="Search WORKLY" placeholder="Search people, jobs, companies" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} />
         </label>
         <div className="top-actions">
+          <Link className="auth-nav-link" href="/employer/dashboard">Employer dashboard</Link>
           <Link className="auth-nav-link" href="/employer/jobs/new">Post a job</Link>
           <Link className="auth-nav-link" href="/login">Sign in</Link>
           <Link className="auth-nav-primary" href="/signup">Join WORKLY</Link>
@@ -173,7 +174,7 @@ export default function HomePage() {
                 <article className="job-card" key={job.id}>
                   <div className="company-logo">{job.company_name.slice(0, 1).toUpperCase()}</div>
                   <div className="job-content">
-                    <h3 className="job-title">{job.title}</h3>
+                    <Link className="job-title-link" href={`/jobs/${job.id}`}><h3 className="job-title">{job.title}</h3></Link>
                     <p className="company-name">{job.company_name}</p>
                     <div className="job-meta">
                       <span><MapPin size={12} />{job.location || "Location not specified"}</span>
