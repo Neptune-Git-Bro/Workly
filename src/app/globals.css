@@ -358,33 +358,40 @@ input,textarea,select,button{font-size:16px}
 }
 
 
-/* Circular frame for the original WORKLY header logo */
+/* Circular logo badge. Keep the full original image visible inside it. */
 .brand{
-  width:58px;
-  min-width:58px;
-  height:58px;
-  min-height:58px;
-  padding:4px;
-  border-radius:50%;
+  width:60px;
+  min-width:60px;
+  height:60px;
+  min-height:60px;
+  padding:5px;
+  display:inline-flex;
+  align-items:center;
   justify-content:center;
+  flex:0 0 60px;
+  border-radius:50%;
   overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(15,23,42,.10);
 }
 .brand-image{
+  display:block;
   width:48px;
   height:48px;
   flex:0 0 48px;
   object-fit:contain;
   object-position:center;
-  border-radius:50%;
+  background:#fff;
+  border-radius:0;
 }
 @media(max-width:700px){
   .topbar>.brand{
-    width:52px;
-    min-width:52px;
-    height:52px;
-    min-height:52px;
-    flex:0 0 52px;
-    padding:3px;
+    width:54px;
+    min-width:54px;
+    height:54px;
+    min-height:54px;
+    flex:0 0 54px;
+    padding:4px;
   }
   .topbar>.brand .brand-image{
     width:44px;
