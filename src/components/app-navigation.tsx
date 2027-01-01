@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, BriefcaseBusiness, Users, LayoutDashboard, Bot, UserRound, PlusCircle, LogIn, Home, Bookmark, Settings2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth/client";
+import { Menu, X, BriefcaseBusiness, Users, LayoutDashboard, Bot, UserRound, PlusCircle, LogIn, Home, Bookmark, Settings2, LogOut } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type Account = { id: string; name: string; image: string | null; accountType: string } | null;
@@ -16,8 +18,24 @@ const links = [
 
 export function AppNavigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const [account, setAccount] = useState<Account>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await authClient.signOut();
+      setAccount(null);
+      setMenuOpen(false);
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setSigningOut(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -76,6 +94,7 @@ export function AppNavigation() {
             <Link href="/career#saved"><Bookmark size={18}/><span>Saved jobs</span></Link>
             {account.accountType === "employer" && <Link href="/employer/dashboard"><BriefcaseBusiness size={18}/><span>Employer dashboard</span></Link>}
             <Link href="/employer/jobs/new"><PlusCircle size={18}/><span>Post a job</span></Link>
+            <button className="workly-signout-button" type="button" onClick={handleSignOut} disabled={signingOut}><LogOut size={18}/><span>{signingOut ? "Signing out…" : "Sign out"}</span></button>
           </> : <>
             <Link href="/career/assistant"><Bot size={18}/><span>WORKLY AI assistant</span></Link>
             <Link href="/login"><LogIn size={18}/><span>Sign in</span></Link>
