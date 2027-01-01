@@ -95,6 +95,38 @@ export default function HomePage() {
     setSearchVersion((value) => value + 1);
   }
 
+  async function searchWithAI() {
+    if (query.trim().length < 3) {
+      setAiMessage("Describe the role you want in at least 3 characters.");
+      return;
+    }
+    setAiLoading(true);
+    setAiMessage("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/ai/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: query.trim() }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "AI search is unavailable right now.");
+      if (typeof data.keywords === "string") setQuery(data.keywords);
+      if (typeof data.location === "string" && data.location) setLocation(data.location);
+      setAiFilters({
+        workplace: typeof data.workplace === "string" ? data.workplace : "",
+        employment: typeof data.employment === "string" ? data.employment : "",
+      });
+      setFilter("For you");
+      setSearchVersion((value) => value + 1);
+      setAiMessage("Search updated using your description.");
+    } catch (error) {
+      setAiMessage(error instanceof Error ? error.message : "AI search could not understand that request.");
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
   function toggleSaved(id: string) {
     setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   }
@@ -158,7 +190,8 @@ export default function HomePage() {
             <div className="hero-search">
               <input value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} placeholder="Job title, skill or company" aria-label="Job title, skill or company" />
               <input value={location} onChange={(event) => setLocation(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} placeholder="Country, city or remote" aria-label="Country, city or remote" />
-              <button className="primary-button" onClick={searchJobs}>Search jobs</button>\n              <button className="ai-search-button" onClick={searchWithAI} disabled={aiLoading}>{aiLoading ? "Understanding…" : "AI search"}</button>
+              <button className="primary-button" onClick={searchJobs}>Search jobs</button>
+              <button className="ai-search-button" onClick={searchWithAI} disabled={aiLoading}>{aiLoading ? "Understanding…" : "AI search"}</button>
             </div>
           </section>
 
