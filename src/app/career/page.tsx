@@ -78,7 +78,7 @@ export default function CareerDashboard(){
   }
 
   return <main className="career-page">
-    <header className="employer-topbar"><Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY"/></Link><div className="dashboard-actions"><Link href="/career/assistant" className="dashboard-create">Career assistant</Link><Link href="/" className="employer-back">Browse jobs</Link></div></header>
+    
     <section className="career-layout">
       <p className="eyebrow">JOB SEEKER WORKSPACE</p>
       <h1 className="page-title">Welcome back, {displayName.split(" ")[0]}.</h1>
