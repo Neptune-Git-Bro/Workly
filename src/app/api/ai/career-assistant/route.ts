@@ -147,12 +147,17 @@ WORKLY profile context (may be incomplete): ${profileContext}`;
     };
     if (useSearch) geminiBody.tools = [{ google_search: {} }];
 
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+    const requestOptions: RequestInit = {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(geminiBody),
       signal: AbortSignal.timeout(45000)
-    });
+    };
+    let response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", requestOptions);
+    if (response.status === 429) {
+      console.warn("WORKLY primary Gemini model rate limited; trying the alternate model once.");
+      response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", requestOptions);
+    }
 
     if (!response.ok) {
       const providerMessage = await response.text().catch(() => "");
