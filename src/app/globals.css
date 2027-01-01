@@ -365,3 +365,29 @@ input,textarea,select,button{font-size:16px}
 .ai-search-button:disabled{opacity:.65;cursor:wait}
 .ai-search-message{position:relative;z-index:1;margin:10px 0 0;color:#dbeafe;font-size:13px;line-height:1.5}
 @media(max-width:700px){.hero-search{grid-template-columns:1fr}.ai-search-button{width:100%}}
+
+
+/* WORKLY Gemini career assistant */
+.assistant-page{min-height:100vh;background:var(--page);color:var(--text)}
+.assistant-layout{width:min(900px,92%);margin:0 auto;padding:40px 0 70px}
+.assistant-lead{font-size:17px;line-height:1.65;max-width:680px}
+.assistant-chat{margin-top:25px;background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+.assistant-messages{display:grid;gap:18px;padding:24px;min-height:260px;max-height:55vh;overflow-y:auto}
+.assistant-message{display:flex;align-items:flex-start;gap:11px}
+.assistant-message.user{flex-direction:row-reverse}
+.assistant-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:var(--brand-soft);color:var(--brand)}
+.assistant-message.user .assistant-avatar{background:var(--surface-muted);color:var(--text-soft)}
+.assistant-bubble{max-width:min(720px,88%);padding:13px 16px;border-radius:12px;background:var(--surface-muted);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-message.user .assistant-bubble{background:var(--brand);color:#fff}
+.assistant-thinking{color:var(--text-muted);font-style:italic}
+.assistant-suggestions{padding:0 24px 22px;display:grid;gap:9px}
+.assistant-suggestions p{font-size:14px;font-weight:700;color:var(--text-soft);margin:0 0 2px}
+.assistant-suggestions button{text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:14px;line-height:1.45}
+.assistant-suggestions button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.assistant-composer{display:flex;align-items:flex-end;gap:10px;padding:16px;border-top:1px solid var(--border)}
+.assistant-composer textarea{flex:1;min-width:0;resize:vertical;min-height:54px;max-height:160px;padding:13px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:15px;line-height:1.5}
+.assistant-composer button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 17px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:700}
+.assistant-composer button:disabled{opacity:.55;cursor:not-allowed}
+.assistant-disclaimer{margin:0;padding:0 17px 16px;color:var(--text-muted);font-size:12px}
+.assistant-chat>.form-error{margin:0 16px 14px}
+@media(max-width:650px){.assistant-layout{padding:29px 0 50px}.assistant-messages{padding:17px;max-height:52vh}.assistant-bubble{font-size:14px;padding:11px 13px}.assistant-suggestions{padding:0 17px 17px}.assistant-composer{padding:12px;gap:8px}.assistant-composer button{padding:0 12px;font-size:14px}.assistant-composer textarea{font-size:14px}.assistant-lead{font-size:15px}}
