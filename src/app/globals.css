@@ -410,3 +410,20 @@ input,textarea,select,button{font-size:16px}
 .employer-topbar > .brand{width:66px;min-width:66px;height:66px;min-height:66px;flex:0 0 66px;padding:0;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(15,23,42,.10)}
 .employer-topbar > .brand > .brand-image{display:block;width:56px;height:56px;min-width:56px;flex:0 0 56px;object-fit:cover;object-position:center;background:#fff;border:0;border-radius:50%}
 @media(max-width:700px){.employer-topbar > .brand{width:58px;min-width:58px;height:58px;min-height:58px;flex:0 0 58px}.employer-topbar > .brand > .brand-image{width:50px;height:50px;min-width:50px;flex:0 0 50px}}
+
+
+.career-profile-panel{margin:26px 0 38px;padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.career-profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.career-profile-head h2{font-size:22px;margin:5px 0}
+.career-profile-head p{margin:5px 0 0;font-size:15px}
+.career-profile-head>strong{font-size:28px;color:var(--brand)}
+.career-progress{height:9px;margin:19px 0 14px;border-radius:20px;background:var(--surface-muted);overflow:hidden}
+.career-progress span{display:block;height:100%;border-radius:20px;background:var(--brand);transition:width .2s ease}
+.career-checklist{display:flex;flex-wrap:wrap;gap:9px 20px;margin:0 0 20px}
+.career-checklist span{font-size:14px;color:var(--text-muted)}
+.career-checklist span.complete{color:var(--success)}
+.career-match{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:6px 10px;border-radius:20px;white-space:nowrap}
+.career-card h3 a{color:var(--text);text-decoration:none}
+.career-card h3 a:hover{color:var(--brand)}
+.career-remove{border:0;background:transparent;color:#b91c1c;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media(max-width:650px){.career-profile-panel{padding:19px}.career-profile-head h2{font-size:19px}.career-checklist{display:grid;gap:8px}.career-match{white-space:normal}}
