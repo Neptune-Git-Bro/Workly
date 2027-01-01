@@ -10,6 +10,9 @@ type Profile = {
   followers_count: number; following_count: number; is_following: boolean; profile_visibility: string;
 };
 type Post = { id: string; content: string; created_at: string };
+type Skill = { id: string; name: string };
+type Experience = { id: string; job_title: string; company: string; location: string | null; employment_type: string | null; start_date: string | null; end_date: string | null; is_current: boolean; description: string | null };
+type Education = { id: string; institution: string; qualification: string | null; field_of_study: string | null; start_year: number | null; end_year: number | null; description: string | null };
 
 function initials(name: string) {
   return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "W";
@@ -20,6 +23,9 @@ export default function ProfessionalProfilePage() {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [experience, setExperience] = useState<Experience[]>([]);
+  const [education, setEducation] = useState<Education[]>([]);
   const [viewerId, setViewerId] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -32,6 +38,9 @@ export default function ProfessionalProfilePage() {
     if (!response.ok) throw new Error(data.error || "Could not load this profile.");
     setProfile(data.profile);
     setPosts(data.posts || []);
+    setSkills(data.skills || []);
+    setExperience(data.experience || []);
+    setEducation(data.education || []);
     setViewerId(data.viewerId || "");
   }, [params.id, router]);
 
@@ -88,6 +97,9 @@ export default function ProfessionalProfilePage() {
             </div>
           </section>
           {error && <p className="form-error" role="alert">{error}</p>}
+          {skills.length > 0 && <section className="public-profile-section"><h2>Skills</h2><div className="profile-skill-list">{skills.map(item => <span className="profile-skill-chip" key={item.id}>{item.name}</span>)}</div></section>}
+          {experience.length > 0 && <section className="public-profile-section"><h2>Work experience</h2>{experience.map(item => <article className="profile-detail-entry" key={item.id}><div><strong>{item.job_title}</strong><p>{item.company}{item.location ? ` · ${item.location}` : ""}</p><small>{item.start_date || "Start date not set"} to {item.is_current ? "Present" : item.end_date || "Present"}{item.employment_type ? ` · ${item.employment_type}` : ""}</small>{item.description && <p className="profile-detail-description">{item.description}</p>}</div></article>)}</section>}
+          {education.length > 0 && <section className="public-profile-section"><h2>Education</h2>{education.map(item => <article className="profile-detail-entry" key={item.id}><div><strong>{item.institution}</strong><p>{[item.qualification, item.field_of_study].filter(Boolean).join(" · ")}</p><small>{item.start_year || "Year not set"}{item.end_year ? ` to ${item.end_year}` : ""}</small>{item.description && <p className="profile-detail-description">{item.description}</p>}</div></article>)}</section>}
           <section className="public-profile-posts">
             <div className="career-heading"><h2>Recent updates</h2><span className="muted">{posts.length} posts</span></div>
             {posts.length ? posts.map(post => <article className="network-post" key={post.id}><time>{new Date(post.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</time><p className="network-post-content">{post.content}</p></article>) : <div className="panel"><h3>No updates yet</h3><p className="muted">When this professional shares something with the community, it will show up here.</p></div>}
