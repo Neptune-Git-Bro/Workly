@@ -46,3 +46,12 @@
 .onboarding-brand{width:66px;height:66px;min-width:66px;padding:0;justify-content:center;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(15,23,42,.10)}
 .onboarding-brand img{width:56px;height:56px;object-fit:cover;object-position:center;border-radius:50%;background:#fff}
 @media(max-width:800px){.onboarding-brand{width:58px;height:58px;min-width:58px}.onboarding-brand img{width:50px;height:50px}}
+
+
+.onboarding-avatar-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.onboarding-image-button,.onboarding-image-remove{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}
+.onboarding-image-button{color:var(--brand)}
+.onboarding-image-button input{display:none}
+.onboarding-image-remove{border:0;background:transparent;color:var(--text-muted);padding:3px}
+.onboarding-field select{width:100%;height:52px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:0 14px;font:inherit;font-size:16px}
+.onboarding-field select:focus{outline:2px solid color-mix(in srgb,var(--brand) 30%,transparent);border-color:var(--brand)}
