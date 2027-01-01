@@ -51,10 +51,7 @@ export function EmployerJobForm() {
 
   return (
     <main className="employer-page">
-      <header className="employer-topbar">
-        <Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg" alt="WORKLY" /></Link>
-        <Link href="/" className="employer-back"><ArrowLeft size={16} /> Back to jobs</Link>
-      </header>
+      
       <section className="employer-layout">
         <div>
           <p className="eyebrow">EMPLOYER WORKSPACE</p>
