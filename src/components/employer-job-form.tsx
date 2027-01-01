@@ -40,7 +40,7 @@ export function EmployerJobForm() {
         return;
       }
       if (!response.ok) throw new Error(data.error || "Could not publish this vacancy.");
-      router.push("/");
+      router.push("/employer/dashboard");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not publish this vacancy.");
