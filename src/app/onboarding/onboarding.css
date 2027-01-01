@@ -29,3 +29,14 @@
 @media(max-width:800px){.onboarding-topbar{height:66px;padding:0 18px}.onboarding-brand{font-size:20px}.onboarding-layout{width:auto;margin:0;padding:30px 17px 55px;display:block}.onboarding-back{margin-bottom:27px}.onboarding-main h1{font-size:34px}.onboarding-lead{font-size:16px;margin-bottom:24px}.onboarding-form{padding:20px;gap:19px}.onboarding-aside{margin-top:22px;padding:22px}.onboarding-aside h2{font-size:22px}}
 
 @media(max-width:800px){.onboarding-brand img{width:112px;height:66px}}
+
+
+/* Keep the brand mark compact and consistent on profile setup */
+.onboarding-brand{flex:0 0 auto;min-width:0}
+.onboarding-brand img{width:104px;height:52px;object-fit:contain;background:#fff;border-radius:7px}
+@media(max-width:800px){
+ .onboarding-topbar{height:64px;padding:0 14px;gap:12px}
+ .onboarding-brand img{width:88px;height:46px}
+ .onboarding-top-actions{gap:9px}
+ .onboarding-step{font-size:13px}
+}
