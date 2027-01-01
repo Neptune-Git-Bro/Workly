@@ -62,15 +62,20 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [searchVersion, setSearchVersion] = useState(0);
+  const [aiFilters, setAiFilters] = useState<{ workplace: string; employment: string } | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiMessage, setAiMessage] = useState("");
 
   useEffect(() => {
     let active = true;
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     if (location.trim()) params.set("location", location.trim());
-    if (filter === "Remote") params.set("workplace", "remote");
-    if (filter === "Full-time") params.set("employment", "full-time");
-    if (filter === "Internship") params.set("employment", "internship");
+    if (aiFilters?.workplace) params.set("workplace", aiFilters.workplace);
+    else if (filter === "Remote") params.set("workplace", "remote");
+    if (aiFilters?.employment) params.set("employment", aiFilters.employment);
+    else if (filter === "Full-time") params.set("employment", "full-time");
+    else if (!aiFilters?.employment && filter === "Internship") params.set("employment", "internship");
 
     setLoading(true);
     fetch(`/api/jobs?${params.toString()}`, { cache: "no-store" })
@@ -84,7 +89,7 @@ export default function HomePage() {
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [searchVersion, filter]);
+  }, [searchVersion, filter, aiFilters]);
 
   function searchJobs() {
     setSearchVersion((value) => value + 1);
@@ -153,7 +158,7 @@ export default function HomePage() {
             <div className="hero-search">
               <input value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} placeholder="Job title, skill or company" aria-label="Job title, skill or company" />
               <input value={location} onChange={(event) => setLocation(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} placeholder="Country, city or remote" aria-label="Country, city or remote" />
-              <button className="primary-button" onClick={searchJobs}>Search jobs</button>
+              <button className="primary-button" onClick={searchJobs}>Search jobs</button>\n              <button className="ai-search-button" onClick={searchWithAI} disabled={aiLoading}>{aiLoading ? "Understanding…" : "AI search"}</button>
             </div>
           </section>
 
@@ -165,7 +170,7 @@ export default function HomePage() {
           </div>
           <div className="filter-row" aria-label="Job filters">
             {["For you", "Remote", "Full-time", "Internship"].map((item) => (
-              <button key={item} className={`filter-chip ${filter === item ? "selected" : ""}`} onClick={() => setFilter(item)}>{item}</button>
+              <button key={item} className={`filter-chip ${filter === item ? "selected" : ""}`} onClick={() => { setFilter(item); setAiFilters(null); setAiMessage(""); }}>{item}</button>
             ))}
           </div>
           <div className="job-list" style={{ marginTop: 14 }}>
