@@ -22,7 +22,7 @@ export async function GET() {
     if ("response" in context) return context.response;
 
     const [profile] = await context.sql`
-      SELECT account_type, username, headline, bio, location, website_url, profile_visibility
+      SELECT account_type, username, headline, bio, location, website_url, avatar_url, profile_visibility
       FROM public.profiles
       WHERE user_id = ${context.user.id}
       LIMIT 1
@@ -30,7 +30,7 @@ export async function GET() {
 
     return Response.json({
       profile: profile ?? null,
-      user: { name: context.user.name, email: context.user.email },
+      user: { name: context.user.name, email: context.user.email, image: context.user.image },
     });
   } catch {
     return Response.json({ error: "We couldn't load your profile. Please try again." }, { status: 500 });
@@ -47,6 +47,12 @@ export async function PUT(request: Request) {
     const bio = typeof body.bio === "string" ? body.bio.trim().slice(0, 500) : "";
     const location = typeof body.location === "string" ? body.location.trim().slice(0, 100) : "";
     const websiteUrl = typeof body.websiteUrl === "string" ? body.websiteUrl.trim().slice(0, 200) : "";
+    const avatarUrl = typeof body.avatarUrl === "string" ? body.avatarUrl.trim() : "";
+    const profileVisibility = ["public", "members", "private"].includes(body.profileVisibility) ? body.profileVisibility : "public";
+
+    if (avatarUrl && ((!avatarUrl.startsWith("data:image/jpeg;base64,") && !avatarUrl.startsWith("data:image/png;base64,") && !avatarUrl.startsWith("data:image/webp;base64,")) || avatarUrl.length > 700000)) {
+      return Response.json({ error: "Your profile image is invalid or too large. Please choose another image." }, { status: 400 });
+    }
 
     if (websiteUrl && !/^https?:\/\//i.test(websiteUrl)) {
       return Response.json({ error: "Website links must start with https:// or http://." }, { status: 400 });
@@ -58,9 +64,11 @@ export async function PUT(request: Request) {
           bio = ${bio || null},
           location = ${location || null},
           website_url = ${websiteUrl || null},
+          avatar_url = ${avatarUrl || null},
+          profile_visibility = ${profileVisibility},
           updated_at = now()
       WHERE user_id = ${context.user.id}
-      RETURNING account_type, username, headline, bio, location, website_url, profile_visibility
+      RETURNING account_type, username, headline, bio, location, website_url, avatar_url, profile_visibility
     `;
 
     if (!profile) return Response.json({ error: "Your profile hasn't been created yet. Sign in again and retry." }, { status: 404 });
