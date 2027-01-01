@@ -82,7 +82,7 @@ export async function DELETE(request: Request) {
     const type = url.searchParams.get("type");
     const id = url.searchParams.get("id");
     if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return Response.json({ error: "Invalid item." }, { status: 400 });
-    let deleted: { id: string }[] = [];
+    let deleted: Record<string, any>[] = [];
     if (type === "skill") deleted = await ctx.sql`DELETE FROM public.profile_skills WHERE id = ${id} AND user_id = ${ctx.user.id} RETURNING id`;
     else if (type === "experience") deleted = await ctx.sql`DELETE FROM public.profile_experience WHERE id = ${id} AND user_id = ${ctx.user.id} RETURNING id`;
     else if (type === "education") deleted = await ctx.sql`DELETE FROM public.profile_education WHERE id = ${id} AND user_id = ${ctx.user.id} RETURNING id`;
