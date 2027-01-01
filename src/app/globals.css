@@ -947,3 +947,31 @@ input,textarea,select,button{font-size:16px}
 .notifications-empty h2{font-size:20px;margin:14px 0 4px}
 .notifications-empty p{max-width:380px;margin:4px 0 16px}
 @media(max-width:700px){.notifications-page{width:calc(100% - 28px);margin:24px auto 110px}.notifications-heading{align-items:flex-start;flex-direction:column}.notifications-mark-all{padding:9px 12px}.notification-item{padding:14px 12px;gap:11px}}
+
+/* Theme selector in the main navigation */
+.workly-theme-select-wrap{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 9px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text-soft)}
+.workly-theme-select-icon{display:grid;place-items:center;flex:0 0 auto;color:var(--text-soft)}
+.workly-theme-select{max-width:88px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.workly-theme-select option{background:var(--surface);color:var(--text)}
+.workly-nav-theme{display:flex;align-items:center;gap:6px;padding-left:12px;border-left:1px solid var(--border)}
+.workly-nav-theme>span{display:none!important}
+.workly-nav-theme .workly-theme-select-wrap{min-height:36px}
+.workly-mobile-theme .workly-theme-select-wrap{min-height:40px}
+
+/* Recognisable AI assistant launcher, separate from the WORKLY brand mark */
+.workly-ai-launcher{
+  width:58px!important;height:58px!important;min-width:58px!important;
+  padding:0!important;display:grid!important;place-items:center!important;
+  border-radius:50%!important;background:var(--brand)!important;
+  border:2px solid var(--surface)!important;
+  box-shadow:0 7px 24px rgba(15,23,42,.24)!important;
+}
+.workly-ai-launcher-symbol{position:relative;display:grid;place-items:center;width:100%;height:100%;color:#fff}
+.workly-ai-launcher-symbol>span{position:absolute;right:-3px;bottom:-2px;display:grid;place-items:center;min-width:21px;height:17px;padding:0 4px;border:2px solid var(--surface);border-radius:6px;background:#102b54;color:#fff;font-size:9px;font-weight:800;letter-spacing:.02em;line-height:1}
+.workly-ai-launcher:hover{transform:translateY(-2px) scale(1.04)}
+@media(max-width:700px){
+  .workly-nav-theme{padding-left:0;border-left:0}
+  .workly-theme-select-wrap{min-height:34px;padding:0 6px;gap:4px}
+  .workly-theme-select{max-width:72px;font-size:12px}
+  .workly-ai-launcher{right:14px!important;bottom:78px!important;width:52px!important;height:52px!important;min-width:52px!important}
+}
