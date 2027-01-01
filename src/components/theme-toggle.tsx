@@ -1,40 +1,25 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-
   useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return <button className="icon-button" aria-label="Choose appearance" disabled><Monitor size={17} /></button>;
-  }
-
-  const options = [
-    { value: "light", label: "Light", icon: Sun },
-    { value: "dark", label: "Dark", icon: Moon },
-    { value: "system", label: "System", icon: Monitor },
-  ] as const;
+  const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="theme-control" aria-label="Theme preference">
-      {options.map(({ value, label, icon: Icon }) => (
-        <button
-          key={value}
-          type="button"
-          className={`theme-option ${theme === value ? "is-active" : ""}`}
-          onClick={() => setTheme(value)}
-          aria-label={`${label} theme`}
-          aria-pressed={theme === value}
-          title={label}
-        >
-          <Icon size={15} />
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="workly-theme-button"
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      disabled={!mounted}
+    >
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   );
 }
