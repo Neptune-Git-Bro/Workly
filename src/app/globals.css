@@ -803,3 +803,25 @@ input,textarea,select,button{font-size:16px}
  .workly-ai-launcher-copy strong{font-size:13px}
  .workly-ai-launcher-copy small{font-size:11px}
 }
+
+
+/* Keep appearance controls at the end of the desktop navigation only */
+.workly-nav-links>.workly-nav-theme{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex:0 0 auto;
+  min-height:76px;
+  padding-left:clamp(8px,1.4vw,20px);
+  margin-left:4px;
+  border-left:1px solid var(--border);
+}
+.workly-nav-links>.workly-nav-theme>span{
+  color:var(--text-soft);
+  font-size:12px;
+  font-weight:700;
+}
+@media(max-width:700px){
+  .workly-nav-links>.workly-nav-theme{display:none}
+}
