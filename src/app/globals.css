@@ -276,3 +276,17 @@ input,textarea,select,button{font-size:16px}
 .status-button{border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-height:44px;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap}
 .status-button:disabled{opacity:.6}
 @media(max-width:760px){.detail-layout{grid-template-columns:1fr;padding:25px 0 55px;gap:16px}.detail-card,.application-form{padding:22px}.application-form{position:static}.detail-card h1{font-size:30px}.dashboard-actions{gap:10px}.dashboard-actions .employer-back{display:none}.employer-job-card{align-items:flex-start;flex-direction:column}.status-button{width:100%}.dashboard-create{font-size:14px}}
+
+
+.employer-job-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.applicant-list{display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
+.applicant-card{padding:19px;border:1px solid var(--border);border-radius:11px;background:var(--surface-muted)}
+.applicant-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.applicant-heading h3{font-size:18px;margin:0 0 5px}
+.applicant-heading p{font-size:14px;color:var(--text-soft);margin:3px 0}
+.applicant-card h4{font-size:15px;margin:18px 0 7px}
+.applicant-letter{font-size:15px;line-height:1.7;color:var(--text-soft);white-space:pre-wrap}
+.applicant-status-label{display:block;font-size:14px;font-weight:700;margin:18px 0 7px}
+.applicant-card select{width:100%;max-width:280px;min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;padding:8px 11px}
+.status-pill.reviewing{color:#1d4ed8;background:#eff6ff}.status-pill.shortlisted{color:#047857;background:#ecfdf5}.status-pill.rejected{color:#b91c1c;background:#fef2f2}.status-pill.hired{color:#6d28d9;background:#f5f3ff}
+@media(max-width:760px){.employer-job-controls{width:100%;flex-direction:column}.employer-job-controls .status-button{width:100%}.applicant-card{padding:15px}.applicant-heading{flex-direction:column}}
