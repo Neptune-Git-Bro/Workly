@@ -358,44 +358,49 @@ input,textarea,select,button{font-size:16px}
 }
 
 
-/* Circular logo badge. Keep the full original image visible inside it. */
-.brand{
-  width:60px;
-  min-width:60px;
-  height:60px;
-  min-height:60px;
-  padding:5px;
+/* WORKLY original repository logo. Keep the image visible at its natural near-square ratio. */
+.topbar > .brand{
   display:inline-flex;
+  width:66px;
+  min-width:66px;
+  height:66px;
+  min-height:66px;
+  flex:0 0 66px;
   align-items:center;
   justify-content:center;
-  flex:0 0 60px;
+  padding:4px;
+  overflow:visible;
   border-radius:50%;
-  overflow:hidden;
   background:#fff;
   border:1px solid rgba(15,23,42,.10);
 }
-.brand-image{
+.topbar > .brand > .brand-image{
   display:block;
-  width:48px;
-  height:48px;
-  flex:0 0 48px;
+  width:56px;
+  height:56px;
+  min-width:56px;
+  flex:0 0 56px;
   object-fit:contain;
   object-position:center;
   background:#fff;
+  border:0;
   border-radius:0;
 }
+.dark .topbar > .brand{background:#fff}
 @media(max-width:700px){
-  .topbar>.brand{
-    width:54px;
-    min-width:54px;
-    height:54px;
-    min-height:54px;
-    flex:0 0 54px;
-    padding:4px;
+  .topbar{gap:8px}
+  .topbar > .brand{
+    width:58px;
+    min-width:58px;
+    height:58px;
+    min-height:58px;
+    flex:0 0 58px;
+    padding:3px;
   }
-  .topbar>.brand .brand-image{
-    width:44px;
-    height:44px;
-    flex:0 0 44px;
+  .topbar > .brand > .brand-image{
+    width:50px;
+    height:50px;
+    min-width:50px;
+    flex:0 0 50px;
   }
 }
