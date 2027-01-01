@@ -458,3 +458,18 @@ input,textarea,select,button{font-size:16px}
   .top-actions .auth-nav-primary { padding: 0 8px; font-size: 11px; }
   .top-actions .theme-option { width: 25px; flex-basis: 25px; }
 }
+
+.assistant-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-downloads, .assistant-composer-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.assistant-downloads { margin-top:12px; padding-top:10px; border-top:1px solid var(--border,rgba(128,145,170,.25)); }
+.assistant-downloads button, .assistant-attach-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:7px 11px; border:1px solid var(--border,rgba(128,145,170,.3)); border-radius:9px; background:transparent; color:inherit; font-size:13px; cursor:pointer; }
+.assistant-composer-actions { justify-content:space-between; padding:0 10px 10px; }
+.assistant-composer-actions button[type="submit"] { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.assistant-attachment { display:flex; align-items:center; gap:9px; padding:9px 12px; margin:8px 0; border:1px solid var(--border,rgba(128,145,170,.3)); border-radius:10px; font-size:14px; }
+.assistant-attachment span { flex:1; overflow-wrap:anywhere; }
+.assistant-attachment button { display:grid; place-items:center; border:0; background:transparent; color:inherit; padding:5px; }
+@media(max-width:600px) {
+  .assistant-composer-actions { gap:7px; }
+  .assistant-composer-actions button { min-height:42px; }
+  .assistant-downloads button { font-size:12px; }
+}
