@@ -19,19 +19,6 @@ type Job = {
   published_at: string | null;
 };
 
-const navPrimary = [
-  { label: "Home", icon: Home, href: "/" },
-  { label: "Find jobs", icon: BriefcaseBusiness, href: "/#jobs" },
-  { label: "My network", icon: Users, href: "/network" },
-  { label: "Messages", icon: MessageCircle, href: "/messages" },
-  { label: "Companies", icon: Building2, href: "/companies" },
-];
-const navManage = [
-  { label: "My career", icon: BriefcaseBusiness, href: "/career" },
-  { label: "Saved jobs", icon: Bookmark, href: "/career#saved" },
-  { label: "Preferences", icon: Settings2, href: "/settings" },
-];
-
 function salaryLabel(job: Job) {
   if (job.salary_min == null && job.salary_max == null) return "Salary not specified";
   const format = (value: string | number) => new Intl.NumberFormat("en", { maximumFractionDigits: 0 }).format(Number(value));
