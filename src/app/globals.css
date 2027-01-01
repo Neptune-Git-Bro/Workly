@@ -453,3 +453,112 @@ input,textarea,select,button{font-size:16px}
 .network-follow.following{background:transparent;color:var(--brand)}
 .network-inline-link{border:0;background:transparent;color:var(--brand);font-weight:700;padding:0;font-size:14px}
 @media(max-width:600px){.network-layout{padding:28px 0 60px}.network-compose,.network-post,.network-person{padding:15px}.network-person{gap:9px}.network-avatar{width:38px;height:38px;flex-basis:38px}.network-person-info strong{font-size:14px}.network-follow{padding:8px 10px;font-size:12px}.network-search input{font-size:14px}.network-tabs button{font-size:14px;padding:11px 10px}}
+
+
+/* WORKLY work friend: readable, compact and comfortable on mobile. */
+.assistant-page{min-height:100vh;background:var(--page);color:var(--text)}
+.assistant-page>.employer-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:8px max(4%,calc((100% - 1120px)/2));background:var(--surface);border-bottom:1px solid var(--border)}
+.assistant-layout{width:min(920px,92%);margin:0 auto;padding:38px 0 70px}
+.assistant-heading{margin:0 0 22px}
+.assistant-heading .eyebrow{margin:0 0 9px}
+.assistant-heading .page-title{font-size:clamp(30px,5vw,43px);letter-spacing:-1.5px;margin:0 0 9px}
+.assistant-lead{font-size:16px;line-height:1.65;max-width:680px;margin:0}
+.assistant-chat{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.assistant-messages{display:grid;gap:18px;min-height:300px;max-height:58vh;overflow-y:auto;padding:25px}
+.assistant-message{display:flex;align-items:flex-start;gap:11px;max-width:88%;min-width:0}
+.assistant-message.user{justify-self:end;flex-direction:row-reverse}
+.assistant-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:var(--surface-muted);color:var(--text-soft)}
+.assistant-message.model .assistant-avatar{background:#172b49;color:#fff}
+.assistant-bubble{min-width:0;padding:13px 15px;border:1px solid var(--border);border-radius:4px 15px 15px 15px;background:var(--surface-muted);color:var(--text);font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.assistant-message.user .assistant-bubble{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 18%,var(--border));border-radius:15px 4px 15px 15px}
+.assistant-message-text{white-space:pre-wrap}
+.assistant-thinking{color:var(--text-soft);font-style:italic}
+.assistant-sources{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.assistant-sources strong{font-size:12px;color:var(--text-soft)}
+.assistant-sources a{font-size:13px;color:var(--brand);overflow-wrap:anywhere}
+.assistant-downloads{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;padding-top:10px;border-top:1px solid var(--border)}
+.assistant-downloads button,.assistant-attach-button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--text-soft);font-size:13px;font-weight:650;padding:6px 0}
+.assistant-downloads button:hover,.assistant-attach-button:hover{color:var(--brand)}
+.assistant-suggestions{padding:0 25px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.assistant-suggestions>p{grid-column:1/-1;margin:0 0 2px;color:var(--text-soft);font-size:13px;font-weight:700}
+.assistant-suggestions button{min-height:48px;padding:10px 13px;text-align:left;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;line-height:1.45}
+.assistant-suggestions button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.assistant-attachment-list{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
+.assistant-attachment{display:flex;align-items:center;gap:8px;max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface-muted);font-size:13px}
+.assistant-attachment span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assistant-attachment button{display:grid;place-items:center;border:0;background:transparent;color:var(--text-muted)}
+.assistant-page .form-error{margin:0 22px 12px}
+.assistant-composer{margin:0 18px 14px;padding:13px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.assistant-composer>textarea{display:block;width:100%;min-height:94px;max-height:220px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px;line-height:1.55;padding:5px}
+.assistant-composer>textarea::placeholder{color:var(--text-muted)}
+.assistant-tools-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:10px 5px;border-top:1px solid var(--border)}
+.assistant-tools-row label{display:flex;align-items:center;gap:7px;color:var(--text-muted);font-size:12px;font-weight:700}
+.assistant-tools-row select{max-width:145px;min-height:34px;padding:5px 26px 5px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px}
+.assistant-search-button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-soft);font-size:12px;font-weight:700}
+.assistant-search-button.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.assistant-composer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 1px}
+.assistant-composer-actions>button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:9px;background:var(--text);color:var(--surface);font-size:14px;font-weight:750}
+.assistant-composer-actions>button:disabled{opacity:.45;cursor:not-allowed}
+.assistant-disclaimer{margin:0;padding:0 23px 19px;color:var(--text-muted);font-size:12px;line-height:1.55}
+@media(max-width:650px){
+ .assistant-page>.employer-topbar{min-height:66px;padding:6px 4%;gap:8px}
+ .assistant-layout{width:94%;padding:25px 0 48px}
+ .assistant-heading{margin-bottom:17px}
+ .assistant-heading .page-title{font-size:32px}
+ .assistant-lead{font-size:15px}
+ .assistant-chat{border-radius:13px}
+ .assistant-messages{min-height:250px;max-height:54vh;padding:15px 12px;gap:13px}
+ .assistant-message{max-width:96%;gap:8px}
+ .assistant-avatar{width:29px;height:29px;flex-basis:29px}
+ .assistant-bubble{padding:10px 12px;font-size:14px;line-height:1.6}
+ .assistant-suggestions{grid-template-columns:1fr;padding:0 13px 15px;gap:7px}
+ .assistant-suggestions button{min-height:44px;font-size:13px}
+ .assistant-composer{margin:0 9px 11px;padding:9px;border-radius:11px}
+ .assistant-composer>textarea{min-height:78px;font-size:14px}
+ .assistant-tools-row{gap:8px;padding:9px 2px;align-items:flex-start}
+ .assistant-tools-row label{flex:1;min-width:calc(50% - 8px);justify-content:space-between}
+ .assistant-tools-row select{max-width:62%;min-width:0}
+ .assistant-search-button{min-height:34px}
+ .assistant-composer-actions{gap:8px}
+ .assistant-composer-actions>button[type=submit]{min-height:40px;padding:0 13px}
+ .assistant-attach-button{font-size:12px}
+ .assistant-disclaimer{padding:0 12px 13px;font-size:11px}
+}
+
+/* Public professional profiles */
+.public-profile-page{min-height:100vh;background:var(--page);color:var(--text)}
+.public-profile-page>.employer-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(4%,calc((100% - 1120px)/2));background:var(--surface);border-bottom:1px solid var(--border)}
+.public-profile-layout{width:min(850px,92%);margin:0 auto;padding:36px 0 70px}
+.public-profile-card{overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.public-profile-cover{height:130px;background:linear-gradient(110deg,#152944,#294b70 58%,#48617b)}
+.public-profile-main{position:relative;padding:0 28px 28px}
+.public-profile-avatar{width:104px;height:104px;margin-top:-52px;border:5px solid var(--surface);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--brand-soft);color:var(--brand);font-size:30px;font-weight:800}
+.public-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.public-profile-actions{display:flex;justify-content:flex-end;margin-top:-45px;min-height:45px}
+.public-profile-main h1{font-size:29px;letter-spacing:-.7px;margin:16px 0 5px}
+.public-profile-headline{font-size:16px;color:var(--text-soft);margin:0}
+.public-profile-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;color:var(--text-muted);font-size:14px}
+.public-profile-counts{display:flex;gap:22px;margin-top:17px;color:var(--text-soft);font-size:14px}
+.public-profile-counts strong{color:var(--text);font-size:16px}
+.public-profile-about{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.public-profile-about h2{font-size:18px;margin:0 0 8px}
+.public-profile-about p{font-size:15px;line-height:1.75;color:var(--text-soft);white-space:pre-wrap;margin:0}
+.public-profile-website,.public-profile-edit{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:19px;padding:0 14px;border:1px solid var(--brand);border-radius:8px;color:var(--brand);font-size:14px;font-weight:700;text-decoration:none}
+.public-profile-edit{margin-top:0}
+.public-profile-posts{margin-top:32px}
+.public-profile-posts .career-heading h2{font-size:21px}
+.public-profile-posts .network-post{margin-bottom:12px}
+.public-profile-posts time{font-size:12px;color:var(--text-muted)}
+.network-profile-link{color:var(--text);text-decoration:none}
+.network-profile-link:hover{color:var(--brand);text-decoration:underline}
+@media(max-width:600px){
+ .public-profile-layout{padding:24px 0 55px}
+ .public-profile-cover{height:105px}
+ .public-profile-main{padding:0 17px 20px}
+ .public-profile-avatar{width:84px;height:84px;margin-top:-42px;font-size:25px}
+ .public-profile-actions{margin-top:-38px;min-height:38px}
+ .public-profile-main h1{font-size:24px;margin-top:15px}
+ .public-profile-headline{font-size:14px}
+ .public-profile-about p{font-size:14px}
+ .public-profile-posts{margin-top:25px}
+}
