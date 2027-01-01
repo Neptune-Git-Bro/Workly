@@ -175,7 +175,7 @@ WORKLY profile context (may be incomplete): ${profileContext}`;
     const grounding = data?.candidates?.[0]?.groundingMetadata?.groundingChunks;
     const seen = new Set<string>();
     const sources = Array.isArray(grounding)
-      ? grounding.map((chunk: any) => chunk?.web).filter((web: any) => web?.uri && /^https?:\\/\\//i.test(web.uri) && !seen.has(web.uri) && seen.add(web.uri)).slice(0, 6).map((web: any) => ({ title: web.title || web.uri, uri: web.uri }))
+      ? grounding.map((chunk: any) => chunk?.web).filter((web: any) => web?.uri && (web.uri.startsWith("https://") || web.uri.startsWith("http://")) && !seen.has(web.uri) && seen.add(web.uri)).slice(0, 6).map((web: any) => ({ title: web.title || web.uri, uri: web.uri }))
       : [];
     return Response.json({ reply, sources });
   } catch (error) {
