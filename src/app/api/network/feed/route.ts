@@ -20,9 +20,9 @@ export async function GET() {
     if ("response" in ctx) return ctx.response;
     const posts = await ctx.sql`
       SELECT p.id, p.content, p.created_at, p.user_id,
-        u.name AS author_name, u.image AS author_image,
+        u.name AS author_name, COALESCE(pr.avatar_url, u.image) AS author_image,
         pr.headline AS author_headline, pr.location AS author_location,
-        EXISTS(SELECT 1 FROM public.profile_follows f WHERE f.follower_user_id = ${ctx.user.id} AND f.followed_user_id = p.user_id) AS is_following
+        EXISTS(SELECT 1 FROM public.profile_follows f WHERE f.follower_user_id = ${ctx.user.id} AND f.followed_user_id = p.user_id) AS is_following,\n        (SELECT COUNT(*)::int FROM public.career_post_likes l WHERE l.post_id = p.id) AS likes_count,\n        (SELECT COUNT(*)::int FROM public.career_post_comments c WHERE c.post_id = p.id) AS comments_count,\n        EXISTS(SELECT 1 FROM public.career_post_likes l WHERE l.post_id = p.id AND l.user_id = ${ctx.user.id}) AS viewer_liked
       FROM public.career_posts p
       JOIN neon_auth."user" u ON u.id = p.user_id
       LEFT JOIN public.profiles pr ON pr.user_id = p.user_id
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
       VALUES (${ctx.user.id}, ${content})
       RETURNING id, content, created_at, user_id
     `;
-    return Response.json({ post: { ...post, author_name: ctx.user.name, author_image: ctx.user.image, author_headline: null, author_location: null, is_following: false } }, { status: 201 });
+    return Response.json({ post: { ...post, author_name: ctx.user.name, author_image: ctx.user.image, author_headline: null, author_location: null, is_following: false, likes_count: 0, comments_count: 0, viewer_liked: false } }, { status: 201 });
   } catch {
     return Response.json({ error: "We couldn't publish your update. Please try again." }, { status: 500 });
   }
