@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  Bell, Bookmark, BriefcaseBusiness, Building2, CheckCircle2, Globe2, Home,
-  MapPin, MessageCircle, Search, Settings2, Users, Wallet, CircleUserRound, Plus
-} from "lucide-react";
+import { Bookmark, BriefcaseBusiness, Globe2, MapPin, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 type Job = {
   id: string;
@@ -155,28 +151,6 @@ export default function HomePage() {
   return (
     <main className="app-shell">
       <div className="workspace">
-        <aside className="sidebar">
-          <div className="sidebar-card">
-            <div className="profile-mini">
-              <div className="avatar">W</div>
-              <div><div className="profile-name">Welcome to WORKLY</div><div className="profile-caption">Your professional community</div></div>
-            </div>
-            <div className="nav-label">Workspace</div>
-            {navPrimary.map(({ label, icon: Icon, href }, index) => (
-              <Link key={label} href={href} className={`nav-link ${index === 0 ? "active" : ""}`}>
-                <Icon size={17} strokeWidth={1.8} />{label}
-              </Link>
-            ))}
-            <div className="nav-label">Your activity</div>
-            {navManage.map(({ label, icon: Icon, href }) => (
-              <Link key={label} href={href} className="nav-link">
-                <Icon size={17} strokeWidth={1.8} />{label}
-              </Link>
-            ))}
-            <div className="footer-note">A global space for work, talent and opportunity.</div>
-          </div>
-        </aside>
-
         <section className="main-column" id="jobs">
           <div className="welcome">
             <div>
@@ -258,11 +232,6 @@ export default function HomePage() {
         </aside>
       </div>
 
-      <nav className="mobile-nav" aria-label="Mobile navigation">
-        {[{ label: "Home", icon: Home, href: "/" }, { label: "Jobs", icon: BriefcaseBusiness, href: "/#jobs" }, { label: "Career", icon: BriefcaseBusiness, href: "/career" }, { label: "Post", icon: Plus, href: "/employer/jobs/new" }, { label: "Profile", icon: CircleUserRound, href: "/onboarding" }].map(({ label, icon: Icon, href }, index) => (
-          <Link key={label} href={href} className={index === 0 ? "active" : ""}><Icon size={18} strokeWidth={1.8} />{label}</Link>
-        ))}
-      </nav>
-    </main>
+   </main>
   );
 }
