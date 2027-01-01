@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2, Camera, X } from "lucide-react";
 import { ProfileDetailsEditor } from "@/components/profile-details-editor";
-import { AppNavigation } from "@/components/app-navigation";
 
 type Profile = {
   account_type: "job-seeker" | "employer";
@@ -115,7 +114,6 @@ export function OnboardingForm() {
 
   return (
     <main className="onboarding-page">
-      <AppNavigation />
       <div className="onboarding-layout">
         <section className="onboarding-main">
           <div className="onboarding-page-links"><Link href="/" className="onboarding-back"><ArrowLeft size={17} /> Back to jobs</Link>{userId && <Link href={"/people/" + userId} className="onboarding-back">View saved profile</Link>}</div>
