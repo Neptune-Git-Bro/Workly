@@ -190,3 +190,89 @@ button { cursor: pointer; }
 .employer-error{margin:0;padding:12px;border-radius:8px;background:color-mix(in srgb,#dc2626 9%,transparent);color:#dc2626;font-size:14px}
 .employer-footnote{margin:0}
 @media(max-width:600px){.employer-layout{padding:32px 0 55px}.employer-form{padding:19px}.employer-grid,.salary-grid{grid-template-columns:1fr}.employer-back{font-size:12px}}
+
+
+/* Larger, comfortable typography across the product */
+html{font-size:16px}
+body{font-size:16px;line-height:1.55}
+input,textarea,select,button{font-size:16px}
+.topbar{min-height:76px}
+.top-search input{height:46px;font-size:15px}
+.profile-name{font-size:16px}.profile-caption{font-size:14px}
+.nav-label{font-size:13px}.nav-link{font-size:16px;padding:12px 11px}
+.eyebrow{font-size:14px;letter-spacing:.09em}
+.page-title{font-size:clamp(32px,3.6vw,42px);line-height:1.16}
+.small{font-size:15px}
+.hero-panel{padding:30px}.hero-panel h2{font-size:28px}.hero-panel p{font-size:17px}
+.hero-search input{height:52px;font-size:16px}.primary-button{height:52px;font-size:16px}
+.section-heading h2{font-size:21px}.text-link{font-size:15px}
+.filter-chip{font-size:14px;padding:10px 15px}
+.job-card{padding:21px;gap:16px}.job-title{font-size:19px;line-height:1.35}
+.job-title-link{color:var(--text);text-decoration:none}.job-title-link:hover{color:var(--brand)}
+.company-name{font-size:15px}.job-meta{font-size:14px;line-height:1.5}
+.job-card .muted{font-size:15px!important;line-height:1.65!important}
+.tag{font-size:13px;padding:7px 10px}
+.panel{padding:21px}.panel-title{font-size:18px}.opportunity-item strong{font-size:16px}.opportunity-item span{font-size:14px}
+.stat-row{font-size:14px}.stat-row strong{font-size:15px}
+.notice{font-size:15px}.footer-note{font-size:13px}
+.auth-nav-link,.auth-nav-primary{font-size:14px;height:42px;padding:0 15px}
+.employer-back{font-size:15px}
+.employer-layout,.dashboard-layout{max-width:960px}
+.employer-lead,.dashboard-lead{font-size:18px;line-height:1.65}
+.employer-form{gap:23px;padding:32px}
+.employer-field label,.application-form label{font-size:16px}
+.employer-field input,.employer-field textarea,.employer-field select,.salary-grid select,.salary-grid input{min-height:54px;font-size:16px;padding:13px 15px}
+.employer-field textarea{min-height:170px;line-height:1.65}
+.employer-field small,.employer-footnote{font-size:14px}
+.employer-submit{min-height:56px;font-size:17px}
+.employer-error,.form-error,.form-success{font-size:15px}
+@media(max-width:700px){
+ body{font-size:16px}
+ .topbar{height:68px;padding:0 14px}
+ .top-search input{height:42px;font-size:15px}
+ .workspace{padding:24px 16px 96px}
+ .page-title{font-size:32px}
+ .welcome{gap:10px}
+ .hero-panel{padding:23px}
+ .hero-panel h2{font-size:25px}
+ .hero-panel p{font-size:16px;line-height:1.55}
+ .job-card{padding:17px;gap:12px}
+ .job-title{font-size:18px}
+ .company-name{font-size:15px}
+ .job-meta{font-size:13px;gap:8px 12px}
+ .job-card .muted{font-size:15px!important}
+ .small{font-size:14px}
+ .mobile-nav a{font-size:12px}
+ .employer-layout,.dashboard-layout{width:calc(100% - 32px);padding:30px 0 64px}
+ .employer-form{padding:21px;gap:20px}
+ .employer-field label,.application-form label{font-size:16px}
+ .employer-field input,.employer-field textarea,.employer-field select{font-size:16px;min-height:52px}
+}
+.detail-page{min-height:100vh;background:var(--page);color:var(--text)}
+.detail-layout{width:min(1120px,92%);margin:0 auto;padding:42px 0 80px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.8fr);align-items:start;gap:24px}
+.detail-card,.application-form{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:30px;box-shadow:var(--shadow)}
+.detail-card h1{font-size:clamp(30px,4vw,40px);line-height:1.2;margin:10px 0}
+.detail-card h2{font-size:21px;color:var(--text-soft);margin:0 0 22px}
+.detail-card h3{font-size:19px;margin:30px 0 12px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:10px 18px;padding:17px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:15px;color:var(--text-soft)}
+.job-description{white-space:pre-wrap;font-size:16px;line-height:1.8;color:var(--text-soft)}
+.application-form{display:grid;gap:13px;position:sticky;top:95px}
+.application-form h2{font-size:23px;margin:0}
+.application-form p{font-size:15px;margin:0 0 5px}
+.application-form input,.application-form textarea{width:100%;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);padding:13px 14px;font:inherit;font-size:16px}
+.application-form textarea{line-height:1.65;resize:vertical}
+.application-form small{font-size:13px;color:var(--text-muted)}
+.form-error,.form-success{padding:12px;border-radius:8px;margin:0;font-size:14px}
+.form-error{background:#fef2f2;color:#b91c1c}.form-success{background:#ecfdf5;color:#047857}
+.dashboard-layout{width:min(1000px,92%);margin:0 auto;padding:45px 0 80px}
+.dashboard-actions{display:flex;align-items:center;gap:20px}
+.dashboard-create{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--brand);color:white;text-decoration:none;font-size:15px;font-weight:700}
+.employer-job-list{display:grid;gap:14px;margin-top:28px}
+.employer-job-card{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.employer-job-card h2{font-size:20px;margin:10px 0 5px}
+.employer-job-card p,.employer-job-meta{font-size:15px;color:var(--text-soft);margin:0 0 7px}
+.status-pill{display:inline-flex;padding:5px 10px;border-radius:20px;background:var(--surface-muted);font-size:13px;text-transform:capitalize}
+.status-pill.published{color:#047857;background:#ecfdf5}.status-pill.closed{color:#b45309;background:#fffbeb}.status-pill.draft{color:var(--text-soft)}
+.status-button{border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-height:44px;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.status-button:disabled{opacity:.6}
+@media(max-width:760px){.detail-layout{grid-template-columns:1fr;padding:25px 0 55px;gap:16px}.detail-card,.application-form{padding:22px}.application-form{position:static}.detail-card h1{font-size:30px}.dashboard-actions{gap:10px}.dashboard-actions .employer-back{display:none}.employer-job-card{align-items:flex-start;flex-direction:column}.status-button{width:100%}.dashboard-create{font-size:14px}}
