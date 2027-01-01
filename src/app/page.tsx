@@ -154,24 +154,6 @@ export default function HomePage() {
 
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="WORKLY home">
-          <img className="brand-image" src="/workly-logo.jpg?v=20270101" alt="WORKLY" />
-        </a>
-        <label className="top-search">
-          <Search size={16} />
-          <input aria-label="Search WORKLY" placeholder="Search people, jobs, companies" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && searchJobs()} />
-        </label>
-        <div className="top-actions">
-          <Link className="auth-nav-link" href="/employer/dashboard">Employer dashboard</Link>
-          <Link className="auth-nav-link" href="/employer/jobs/new">Post a job</Link>
-          <Link className="auth-nav-link" href="/login">Sign in</Link>
-          <Link className="auth-nav-primary" href="/signup">Join WORKLY</Link>
-          <ThemeToggle />
-          <button className="icon-button" aria-label="Notifications" onClick={() => setNotice("You are all caught up.")}><Bell size={17} /></button>
-        </div>
-      </header>
-
       <div className="workspace">
         <aside className="sidebar">
           <div className="sidebar-card">
