@@ -4,14 +4,19 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type EmployerJob={id:string;company_name:string;title:string;location:string|null;workplace_type:string;employment_type:string;status:string;created_at:string;application_count:number};\ntype Application={id:string;job_id:string;cover_letter:string;resume_url:string|null;status:string;created_at:string;applicant_name:string;applicant_email:string;applicant_headline:string|null;applicant_location:string|null;job_title:string};
+type EmployerJob={id:string;company_name:string;title:string;location:string|null;workplace_type:string;employment_type:string;status:string;created_at:string;application_count:number};
+type Application={id:string;job_id:string;cover_letter:string;resume_url:string|null;status:string;created_at:string;applicant_name:string;applicant_email:string;applicant_headline:string|null;applicant_location:string|null;job_title:string};
 
 export default function EmployerDashboard(){
  const router=useRouter();
  const [jobs,setJobs]=useState<EmployerJob[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
- const [busy,setBusy]=useState("");\n const [expandedJob,setExpandedJob]=useState("");\n const [applications,setApplications]=useState<Record<string,Application[]>>({});\n const [applicationLoading,setApplicationLoading]=useState("");\n const [applicationBusy,setApplicationBusy]=useState("");
+ const [busy,setBusy]=useState("");
+ const [expandedJob,setExpandedJob]=useState("");
+ const [applications,setApplications]=useState<Record<string,Application[]>>({});
+ const [applicationLoading,setApplicationLoading]=useState("");
+ const [applicationBusy,setApplicationBusy]=useState("");
  async function load(){
   setLoading(true);setError("");
   try{
