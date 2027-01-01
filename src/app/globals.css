@@ -427,3 +427,29 @@ input,textarea,select,button{font-size:16px}
 .career-card h3 a:hover{color:var(--brand)}
 .career-remove{border:0;background:transparent;color:#b91c1c;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 @media(max-width:650px){.career-profile-panel{padding:19px}.career-profile-head h2{font-size:19px}.career-checklist{display:grid;gap:8px}.career-match{white-space:normal}}
+
+.network-page{min-height:100vh;background:var(--page);color:var(--text)}
+.network-layout{width:min(850px,92%);margin:0 auto;padding:42px 0 80px}
+.network-intro{margin-bottom:25px}.network-intro h1{margin:7px 0}.network-intro>p:last-child{font-size:16px}
+.network-tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.network-tabs button{padding:12px 15px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--text-soft);font-size:15px;font-weight:700}
+.network-tabs button.active{color:var(--brand);border-bottom-color:var(--brand)}
+.network-compose,.network-post,.network-person{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+.network-compose{display:grid;gap:12px}.network-compose label{font-size:16px;font-weight:700}
+.network-compose textarea{width:100%;min-height:110px;resize:vertical;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;outline:none}
+.network-compose textarea:focus,.network-search input:focus{border-color:var(--brand)}
+.network-compose-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.network-compose-footer span{font-size:13px;color:var(--text-muted)}
+.network-compose-footer .primary-button,.network-search .primary-button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:0 18px}
+.network-compose-footer button:disabled{opacity:.5;cursor:not-allowed}
+.network-feed,.network-people{display:grid;gap:12px;margin-top:16px}
+.network-post-head{display:flex;align-items:center;gap:12px}
+.network-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;overflow:hidden}
+.network-avatar img{width:100%;height:100%;object-fit:cover}
+.network-author{display:grid;gap:3px;min-width:0}.network-author strong,.network-person-info strong{font-size:15px}.network-author span,.network-author time,.network-person-info span{font-size:13px;color:var(--text-muted)}
+.network-post-content{margin:17px 0 0;font-size:16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.network-search{display:flex;gap:9px;margin:16px 0}.network-search input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit}
+.network-person{display:flex;align-items:flex-start;gap:13px}.network-person-info{display:grid;gap:4px;min-width:0;flex:1}.network-person-info p{margin:5px 0 0;color:var(--text-soft);font-size:14px;line-height:1.5}
+.network-follow{border:1px solid var(--brand);border-radius:8px;padding:9px 14px;background:var(--brand);color:white;font-weight:700;font-size:14px;white-space:nowrap}
+.network-follow.following{background:transparent;color:var(--brand)}
+.network-inline-link{border:0;background:transparent;color:var(--brand);font-weight:700;padding:0;font-size:14px}
+@media(max-width:600px){.network-layout{padding:28px 0 60px}.network-compose,.network-post,.network-person{padding:15px}.network-person{gap:9px}.network-avatar{width:38px;height:38px;flex-basis:38px}.network-person-info strong{font-size:14px}.network-follow{padding:8px 10px;font-size:12px}.network-search input{font-size:14px}.network-tabs button{font-size:14px;padding:11px 10px}}
