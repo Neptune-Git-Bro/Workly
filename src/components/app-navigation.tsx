@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
-import { Menu, X, BriefcaseBusiness, Users, LayoutDashboard, Bot, UserRound, PlusCircle, LogIn, Home, Bookmark, Settings2, LogOut } from "lucide-react";
+import { Menu, X, BriefcaseBusiness, Users, LayoutDashboard, Bot, UserRound, PlusCircle, LogIn, Home, Bookmark, Settings2, LogOut, Bell } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type Account = { id: string; name: string; image: string | null; accountType: string } | null;
@@ -22,6 +22,7 @@ export function AppNavigation() {
   const [account, setAccount] = useState<Account>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   async function handleSignOut() {
     if (signingOut) return;
@@ -52,6 +53,18 @@ export function AppNavigation() {
   }, []);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!account) { setUnreadCount(0); return; }
+    let active = true;
+    const load = () => fetch("/api/notifications", { cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (active && data) setUnreadCount(Number(data.unreadCount) || 0); })
+      .catch(() => {});
+    load();
+    const interval = window.setInterval(load, 60000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, [account]);
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href === "/#jobs") return pathname === "/" && typeof window !== "undefined" && window.location.hash === "#jobs";
@@ -72,12 +85,15 @@ export function AppNavigation() {
           ))}
         </nav>
         <div className="workly-nav-actions">
-          {account ? (
+          {account ? <>
+            <Link className={"workly-nav-notifications" + (pathname === "/notifications" ? " active" : "")} href="/notifications" aria-label={unreadCount ? "Notifications, " + unreadCount + " unread" : "Notifications"}>
+              <Bell size={19}/>{unreadCount > 0 && <span className="workly-notification-count">{unreadCount > 99 ? "99+" : unreadCount}</span>}
+            </Link>
             <Link className={"workly-nav-profile" + (profileActive ? " active" : "")} href={profileHref} aria-label="Open your profile">
               {account.image ? <img src={account.image} alt="" /> : <span>{account.name.slice(0,1).toUpperCase()}</span>}
               <span className="workly-nav-profile-label">Profile</span>
             </Link>
-          ) : <>
+          </> : <>
             <Link className="workly-nav-signin" href="/login">Sign in</Link>
             <Link className="workly-nav-join" href="/signup">Join WORKLY</Link>
           </>}
@@ -89,6 +105,7 @@ export function AppNavigation() {
         {menuOpen && <nav className="workly-mobile-menu" id="workly-mobile-menu" aria-label="More navigation">
           {account ? <>
             <Link href={profileHref}><UserRound size={18}/><span>My profile</span></Link>
+            <Link href="/notifications"><Bell size={18}/><span>Notifications {unreadCount > 0 ? "(" + unreadCount + ")" : ""}</span></Link>
             <Link href="/onboarding"><Settings2 size={18}/><span>Edit profile</span></Link>
             <Link href="/career/assistant"><Bot size={18}/><span>WORKLY AI assistant</span></Link>
             <Link href="/career#saved"><Bookmark size={18}/><span>Saved jobs</span></Link>
