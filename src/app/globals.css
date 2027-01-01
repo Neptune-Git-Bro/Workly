@@ -151,3 +151,6 @@ button { cursor: pointer; }
 .theme-option.is-active { background: var(--surface); color: var(--brand); box-shadow: 0 1px 3px rgba(15,23,42,.09); }
 .notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-soft); font-size: 12px; }
 .notice button { border: 0; background: transparent; color: var(--text-muted); font-size: 19px; line-height: 1; }
+
+.auth-nav-link,.auth-nav-primary{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:8px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}.auth-nav-link{color:var(--text-soft);border:1px solid var(--border)}.auth-nav-primary{color:white;background:var(--brand)}.auth-nav-primary:hover{background:var(--brand-hover)}
+@media(max-width:700px){.auth-nav-link{display:none}.auth-nav-primary{height:33px;padding:0 9px;font-size:10px}}
