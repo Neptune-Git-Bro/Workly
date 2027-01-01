@@ -669,3 +669,38 @@ input,textarea,select,button{font-size:16px}
 .workly-ai-launcher-copy small{font-size:11px;line-height:1.3;opacity:.82;}
 .workly-ai-launcher-message{margin-left:auto;opacity:.85;flex:0 0 auto;}
 @media(max-width:600px){.workly-ai-launcher{right:14px;bottom:82px;min-width:0;padding:10px 13px;border-radius:14px;gap:9px;}.workly-ai-launcher-icon{width:36px;height:36px;}.workly-ai-launcher-copy strong{font-size:13px;}.workly-ai-launcher-copy small{font-size:10px;}}
+
+
+/* Consistent global navigation and circular WORKLY mark */
+.workly-nav-brand img,
+.brand-image {
+  width: 48px !important;
+  height: 48px !important;
+  max-height: 48px !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block;
+  background: var(--surface-muted, #eef2f7);
+  flex: 0 0 48px;
+}
+.workly-app-nav { width: 100%; }
+.workly-nav-actions .theme-control { flex: 0 0 auto; }
+.workly-mobile-menu-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border, rgba(128,128,128,.12));
+  color: var(--text-soft, #526176);
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .workly-app-nav { min-height: 66px; }
+  .workly-nav-brand img { width: 46px !important; height: 46px !important; flex-basis: 46px; }
+  .workly-nav-actions { gap: 8px; }
+  .workly-nav-actions .theme-control { padding: 2px; }
+  .workly-nav-actions .theme-option { width: 27px; height: 27px; }
+}
