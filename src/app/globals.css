@@ -356,3 +356,39 @@ input,textarea,select,button{font-size:16px}
  .mobile-nav a{min-width:0;min-height:48px;justify-content:center;gap:4px;font-size:11px;font-weight:600;white-space:nowrap}
  .mobile-nav a svg{width:19px;height:19px}
 }
+
+
+/* Circular frame for the original WORKLY header logo */
+.brand{
+  width:58px;
+  min-width:58px;
+  height:58px;
+  min-height:58px;
+  padding:4px;
+  border-radius:50%;
+  justify-content:center;
+  overflow:hidden;
+}
+.brand-image{
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:50%;
+}
+@media(max-width:700px){
+  .topbar>.brand{
+    width:52px;
+    min-width:52px;
+    height:52px;
+    min-height:52px;
+    flex:0 0 52px;
+    padding:3px;
+  }
+  .topbar>.brand .brand-image{
+    width:44px;
+    height:44px;
+    flex:0 0 44px;
+  }
+}
