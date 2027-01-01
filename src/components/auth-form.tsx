@@ -14,11 +14,24 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [accountType, setAccountType] = useState<"job-seeker" | "employer">("job-seeker");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"form" | "verify">( "form");
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  async function ensureProfile(type: "job-seeker" | "employer") {
+    const response = await fetch("/api/profile/bootstrap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accountType: type }),
+    });
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload.error || "Your profile could not be prepared. Please try again.");
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -29,6 +42,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     try {
       if (step === "verify") {
         await authClient.emailOtp.verifyEmail({ email: email.trim(), otp: code.trim() });
+        await ensureProfile(accountType);
         setMessage("Email verified. Your WORKLY account is ready.");
         router.push("/");
         router.refresh();
@@ -48,6 +62,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           email: email.trim(),
           password,
         });
+        await ensureProfile("job-seeker");
         router.push("/");
         router.refresh();
       }
@@ -117,7 +132,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           {isSignup && (
             <div className="auth-field">
               <label htmlFor="accountType">I am joining as</label>
-              <select id="accountType" name="accountType" defaultValue="job-seeker">
+              <select id="accountType" name="accountType" value={accountType} onChange={(event) => setAccountType(event.target.value as "job-seeker" | "employer")}>
                 <option value="job-seeker">Job seeker / Professional</option>
                 <option value="employer">Employer / Recruiter</option>
               </select>
