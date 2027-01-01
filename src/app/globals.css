@@ -502,3 +502,10 @@ input,textarea,select,button{font-size:16px}
   .assistant-composer textarea { font-size:16px; }
   .assistant-attachment-list { padding-left:12px; padding-right:12px; }
 }
+
+
+/* Logo contrast fix: keep the supplied artwork visible on both themes. */
+.brand,.auth-brand,.onboarding-brand,.auth-intro-logo{background:var(--surface)!important;border-color:var(--border)!important}
+.brand-image,.auth-brand img,.onboarding-brand img,.auth-intro-logo img{background:transparent!important;object-fit:contain}
+:root:not(.dark) .brand-image,:root:not(.dark) .auth-brand img,:root:not(.dark) .onboarding-brand img,:root:not(.dark) .auth-intro-logo img{filter:invert(1)}
+.dark .brand-image,.dark .auth-brand img,.dark .onboarding-brand img,.dark .auth-intro-logo img{filter:none}
