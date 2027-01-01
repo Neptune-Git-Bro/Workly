@@ -28,8 +28,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
     try {
       if (step === "verify") {
-        const result = await authClient.emailOtp.verifyEmail({ email, otp: code.trim() });
-        if (result.error) throw new Error(result.error.message || "That verification code could not be accepted.");
+        await authClient.emailOtp.verifyEmail({ email: email.trim(), otp: code.trim() });
         setMessage("Email verified. Your WORKLY account is ready.");
         router.push("/");
         router.refresh();
@@ -37,20 +36,18 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
 
       if (isSignup) {
-        const result = await authClient.signUp.email({
+        await authClient.signUp.email({
           name: name.trim(),
           email: email.trim(),
           password,
         });
-        if (result.error) throw new Error(result.error.message || "We could not create your account.");
         setStep("verify");
         setMessage("We sent a verification code to your email. Enter it below to finish creating your account.");
       } else {
-        const result = await authClient.signIn.email({
+        await authClient.signIn.email({
           email: email.trim(),
           password,
         });
-        if (result.error) throw new Error(result.error.message || "Unable to sign in. Check your details and try again.");
         router.push("/");
         router.refresh();
       }
@@ -66,11 +63,10 @@ export function AuthForm({ mode }: AuthFormProps) {
     setError("");
     setMessage("");
     try {
-      const result = await authClient.emailOtp.sendVerificationOtp({
+      await authClient.emailOtp.sendVerificationOtp({
         email: email.trim(),
         type: "email-verification",
       });
-      if (result.error) throw new Error(result.error.message || "We could not send another code.");
       setMessage("A new verification code has been sent.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not resend the code.");
