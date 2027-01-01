@@ -68,7 +68,7 @@ export function OnboardingForm() {
         setLocation(data.profile?.location || "");
         setBio(data.profile?.bio || "");
         setWebsiteUrl(data.profile?.website_url || "");
-        setAvatarUrl(data.profile?.avatar_url || data.user?.image || "");
+        setAvatarUrl(data.profile?.avatar_url ?? data.user?.image ?? "");
         setProfileVisibility(data.profile?.profile_visibility || "public");
       })
       .catch((err) => { if (active) setError(err instanceof Error ? err.message : "Could not load your profile."); })
