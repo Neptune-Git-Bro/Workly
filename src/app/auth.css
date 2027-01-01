@@ -41,3 +41,11 @@
 .auth-secondary:disabled,.auth-submit:disabled{opacity:.6;cursor:not-allowed}
 
 @media(max-width:760px){.auth-brand img{width:112px;height:66px}}
+
+
+/* Consistent circular WORKLY logo across authentication screens. */
+.auth-brand{width:66px;height:66px;min-width:66px;padding:0;justify-content:center;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(15,23,42,.10)}
+.auth-brand img{width:56px;height:56px;object-fit:cover;object-position:center;border-radius:50%;background:#fff}
+.auth-intro-logo{width:76px;height:76px;padding:0;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(15,23,42,.10)}
+.auth-intro-logo img{width:64px;height:64px;object-fit:cover;object-position:center;border-radius:50%;background:#fff}
+@media(max-width:760px){.auth-brand{width:58px;height:58px;min-width:58px}.auth-brand img{width:50px;height:50px}}
