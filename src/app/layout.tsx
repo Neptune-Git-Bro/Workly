@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "WORKLY | Where talent meets opportunity",
   description:
     "Discover global job opportunities, build professional connections, and grow your career with WORKLY.",
-  icons: { icon: "/workly-logo.png", shortcut: "/workly-logo.png" },
+  icons: { icon: "/workly-logo.jpg", shortcut: "/workly-logo.jpg" },
 };
 
 export default function RootLayout({
