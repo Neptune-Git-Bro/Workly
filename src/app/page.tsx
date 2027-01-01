@@ -32,7 +32,7 @@ const navPrimary = [
 ];
 const navManage = [
   { label: "My career", icon: BriefcaseBusiness, href: "/career" },
-  { label: "Saved jobs", icon: Bookmark, href: "/saved" },
+  { label: "Saved jobs", icon: Bookmark, href: "/career#saved" },
   { label: "Preferences", icon: Settings2, href: "/settings" },
 ];
 
@@ -59,6 +59,7 @@ export default function HomePage() {
   const [filter, setFilter] = useState("For you");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
+  const [savedReady, setSavedReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [searchVersion, setSearchVersion] = useState(0);
@@ -68,6 +69,11 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    fetch("/api/saved-jobs", { cache: "no-store" }).then(async (response) => {
+      if (!response.ok) return;
+      const data = await response.json().catch(() => ({}));
+      if (active) setSaved(Array.isArray(data.jobs) ? data.jobs.map((job: { id: string }) => job.id) : []);
+    }).catch(() => {}).finally(() => { if (active) setSavedReady(true); });
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     if (location.trim()) params.set("location", location.trim());
@@ -128,8 +134,23 @@ export default function HomePage() {
     }
   }
 
-  function toggleSaved(id: string) {
-    setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  async function toggleSaved(id: string) {
+    const wasSaved = saved.includes(id);
+    setSaved((current) => wasSaved ? current.filter((item) => item !== id) : [...current, id]);
+    try {
+      const response = await fetch("/api/saved-jobs", {
+        method: wasSaved ? "DELETE" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobId: id }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) { setSaved((current) => wasSaved ? [...current, id] : current.filter((item) => item !== id)); setNotice("Sign in to save jobs across devices."); return; }
+      if (!response.ok) throw new Error(data.error || "Could not update saved jobs.");
+      setNotice(wasSaved ? "Job removed from your saved list." : "Job saved to your account.");
+    } catch (error) {
+      setSaved((current) => wasSaved ? [...current, id] : current.filter((item) => item !== id));
+      setNotice(error instanceof Error ? error.message : "Could not update saved jobs.");
+    }
   }
 
   return (
@@ -244,7 +265,7 @@ export default function HomePage() {
         <aside className="right-rail">
           <div className="panel">
             <h2 className="panel-title">Your activity</h2>
-            <div className="stat-row"><span>Saved in this session</span><strong>{saved.length}</strong></div>
+            <div className="stat-row"><span>Saved jobs</span><strong>{saved.length}</strong></div>
             <div className="stat-row"><span>Published vacancies</span><strong>{jobs.length}</strong></div>
           </div>
           <div className="panel">
