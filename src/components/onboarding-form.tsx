@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2, Camera, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ProfileDetailsEditor } from "@/components/profile-details-editor";
+import { AppNavigation } from "@/components/app-navigation";
 
 type Profile = {
   account_type: "job-seeker" | "employer";
@@ -115,10 +116,7 @@ export function OnboardingForm() {
 
   return (
     <main className="onboarding-page">
-      <header className="onboarding-topbar">
-        <Link href="/" className="onboarding-brand"><img src="/workly-logo.jpg" alt="WORKLY" /></Link>
-        <div className="onboarding-top-actions">{userId && <Link className="onboarding-step" href={`/people/${userId}`}>View saved profile</Link>}<span className="onboarding-step">Profile setup</span><ThemeToggle /></div>
-      </header>
+      <AppNavigation />
       <div className="onboarding-layout">
         <section className="onboarding-main">
           <Link href="/" className="onboarding-back"><ArrowLeft size={17} /> Back to home</Link>
