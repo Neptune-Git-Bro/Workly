@@ -32,31 +32,32 @@ export async function POST(request: Request) {
     const env = getCloudflareContext().env as Record<string, string | undefined>;
     const apiKey = env.GEMINI_API_KEY;
     const databaseUrl = env.DATABASE_URL;
-    if (!apiKey) return Response.json({ error: "The career assistant is not configured yet. Please try again later." }, { status: 503 });
-    if (!databaseUrl) return Response.json({ error: "Profile information is temporarily unavailable." }, { status: 503 });
+    if (!apiKey) return Response.json({ error: "The AI service is not configured yet. Please try again later." }, { status: 503 });
 
     let profileContext = "Profile details are unavailable. Ask the user to share relevant details when needed.";
-    try {
-      const sql = neon(databaseUrl);
-      const [profile] = await sql`
-        SELECT account_type, headline, bio, location, website_url
-        FROM public.profiles
-        WHERE user_id = ${session.user.id}
-        LIMIT 1
-      `;
-      if (profile) {
-        profileContext = JSON.stringify({
-          accountType: profile.account_type,
-          headline: profile.headline,
-          bio: profile.bio,
-          location: profile.location,
-          portfolio: profile.website_url
-        });
-      } else {
-        profileContext = "No profile details have been added yet.";
+    if (databaseUrl) {
+      try {
+        const sql = neon(databaseUrl);
+        const [profile] = await sql`
+          SELECT account_type, headline, bio, location, website_url
+          FROM public.profiles
+          WHERE user_id = ${session.user.id}
+          LIMIT 1
+        `;
+        if (profile) {
+          profileContext = JSON.stringify({
+            accountType: profile.account_type,
+            headline: profile.headline,
+            bio: profile.bio,
+            location: profile.location,
+            portfolio: profile.website_url
+          });
+        } else {
+          profileContext = "No profile details have been added yet.";
+        }
+      } catch (profileError) {
+        console.error("Career assistant profile context unavailable:", profileError instanceof Error ? profileError.message : "Unknown profile error");
       }
-    } catch (profileError) {
-      console.error("Career assistant profile context unavailable:", profileError instanceof Error ? profileError.message : "Unknown profile error");
     }
 
     const systemInstruction = `You are WORKLY Assistant, a capable, practical AI career and professional productivity assistant inside a global jobs marketplace. Do not behave like a CV-only bot.
