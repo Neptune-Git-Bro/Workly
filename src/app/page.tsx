@@ -2,7 +2,7 @@
 
 import {
   Bell, Bookmark, BriefcaseBusiness, Building2, CheckCircle2, Globe2, Home,
-  MapPin, MessageCircle, Search, Settings2, Users, Wallet
+  MapPin, MessageCircle, Search, Settings2, Users, Wallet, CircleUserRound, Plus
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -98,7 +98,7 @@ export default function HomePage() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="WORKLY home">
-          <img className="brand-image" src="/workly-logo.jpg" alt="WORKLY" />
+          <img className="brand-image" src="/workly-logo.svg" alt="WORKLY" />
         </a>
         <label className="top-search">
           <Search size={16} />
@@ -217,7 +217,7 @@ export default function HomePage() {
       </div>
 
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {[{ label: "Home", icon: Home, href: "/" }, { label: "Jobs", icon: BriefcaseBusiness, href: "/#jobs" }, { label: "Network", icon: Users, href: "/network" }, { label: "Messages", icon: MessageCircle, href: "/messages" }, { label: "Companies", icon: Building2, href: "/companies" }].map(({ label, icon: Icon, href }, index) => (
+        {[{ label: "Home", icon: Home, href: "/" }, { label: "Jobs", icon: BriefcaseBusiness, href: "/#jobs" }, { label: "Career", icon: BriefcaseBusiness, href: "/career" }, { label: "Post", icon: Plus, href: "/employer/jobs/new" }, { label: "Profile", icon: CircleUserRound, href: "/onboarding" }].map(({ label, icon: Icon, href }, index) => (
           <Link key={label} href={href} className={index === 0 ? "active" : ""}><Icon size={18} strokeWidth={1.8} />{label}</Link>
         ))}
       </nav>
