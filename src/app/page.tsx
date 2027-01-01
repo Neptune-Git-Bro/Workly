@@ -80,6 +80,8 @@ export default function HomePage() {
           <input aria-label="Search WORKLY" placeholder="Search people, jobs, companies" />
         </label>
         <div className="top-actions">
+          <a className="auth-nav-link" href="/login">Sign in</a>
+          <a className="auth-nav-primary" href="/signup">Join WORKLY</a>
           <ThemeToggle />
           <button className="icon-button" aria-label="Notifications" onClick={() => setNotice("You're all caught up on notifications.")}><Bell size={17} /></button>
           <div className="avatar" aria-label="Guest profile">GU</div>
