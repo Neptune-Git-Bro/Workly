@@ -17,7 +17,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     if (!env.DATABASE_URL) return Response.json({ error: "Profiles are unavailable right now." }, { status: 503 });
     const sql = neon(env.DATABASE_URL);
     const [profile] = await sql`
-      SELECT u.id, u.name, u.image, u.created_at AS member_since,
+      SELECT u.id, u.name, u.image, 
         p.account_type, p.username, p.headline, p.bio, p.location, p.website_url, p.profile_visibility,
         (SELECT COUNT(*)::int FROM public.profile_follows f WHERE f.followed_user_id = u.id) AS followers_count,
         (SELECT COUNT(*)::int FROM public.profile_follows f WHERE f.follower_user_id = u.id) AS following_count,
