@@ -50,7 +50,9 @@ export async function PUT(request: Request) {
     const avatarUrl = typeof body.avatarUrl === "string" ? body.avatarUrl.trim() : "";
     const profileVisibility = ["public", "members", "private"].includes(body.profileVisibility) ? body.profileVisibility : "public";
 
-    if (avatarUrl && ((!avatarUrl.startsWith("data:image/jpeg;base64,") && !avatarUrl.startsWith("data:image/png;base64,") && !avatarUrl.startsWith("data:image/webp;base64,")) || avatarUrl.length > 700000)) {
+    const isInlineImage = avatarUrl.startsWith("data:image/jpeg;base64,") || avatarUrl.startsWith("data:image/png;base64,") || avatarUrl.startsWith("data:image/webp;base64,");
+    const isHttpsImage = /^https:\/\//i.test(avatarUrl);
+    if (avatarUrl && ((!isInlineImage && !isHttpsImage) || avatarUrl.length > 700000)) {
       return Response.json({ error: "Your profile image is invalid or too large. Please choose another image." }, { status: 400 });
     }
 
@@ -64,7 +66,7 @@ export async function PUT(request: Request) {
           bio = ${bio || null},
           location = ${location || null},
           website_url = ${websiteUrl || null},
-          avatar_url = ${avatarUrl || null},
+          avatar_url = ${avatarUrl},
           profile_visibility = ${profileVisibility},
           updated_at = now()
       WHERE user_id = ${context.user.id}
