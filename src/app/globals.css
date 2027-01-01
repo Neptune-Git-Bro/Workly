@@ -154,3 +154,14 @@ button { cursor: pointer; }
 
 .auth-nav-link,.auth-nav-primary{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border-radius:8px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}.auth-nav-link{color:var(--text-soft);border:1px solid var(--border)}.auth-nav-primary{color:white;background:var(--brand)}.auth-nav-primary:hover{background:var(--brand-hover)}
 @media(max-width:700px){.auth-nav-link{display:none}.auth-nav-primary{height:33px;padding:0 9px;font-size:10px}}
+
+/* Readable WORKLY type scale */
+.profile-name{font-size:15px}.profile-caption{font-size:13px}.nav-label{font-size:12px}.nav-link{font-size:15px;padding:11px 10px}
+.small{font-size:14px}.eyebrow{font-size:13px}.page-title{font-size:clamp(29px,3.4vw,38px)}
+.hero-panel{padding:27px}.hero-panel h2{font-size:25px}.hero-panel p{font-size:16px}
+.hero-search input{height:49px;font-size:15px;padding:0 14px}.primary-button{height:49px;font-size:15px}
+.section-heading h2{font-size:19px}.text-link{font-size:14px}.filter-chip{font-size:13px;padding:9px 14px}
+.job-card{padding:19px}.job-title{font-size:17px}.company-name{font-size:14px}.job-meta{font-size:13px}.tag{font-size:12px;padding:6px 9px}
+.panel{padding:19px}.panel-title{font-size:16px}.opportunity-item strong{font-size:14px}.opportunity-item span{font-size:13px}.stat-row{font-size:13px}.stat-row strong{font-size:14px}
+.notice{font-size:14px;padding:13px 15px}.footer-note{font-size:12px}
+@media(max-width:700px){.top-search input{font-size:14px}.workspace{padding-top:24px}.job-card{padding:16px}.job-title{font-size:16px}.job-meta{font-size:12px}.mobile-nav a{font-size:11px}.hero-panel{padding:21px}.hero-panel h2{font-size:23px}.hero-panel p{font-size:15px}}
