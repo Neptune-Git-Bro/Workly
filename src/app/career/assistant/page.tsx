@@ -134,7 +134,7 @@ export default function CareerAssistantPage() {
   return (
     <main className="assistant-page">
       <header className="employer-topbar">
-        <Link href="/" className="brand"><img className="brand-image" src="/workly-logo.png" alt="WORKLY" /></Link>
+        <Link href="/" className="brand"><img className="brand-image" src="/workly-logo.jpg?v=20270101" alt="WORKLY" /></Link>
         <Link href="/career" className="employer-back"><ArrowLeft size={17} /> My career</Link>
       </header>
       <section className="assistant-layout">
