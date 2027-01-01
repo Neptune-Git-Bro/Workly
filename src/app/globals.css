@@ -630,3 +630,31 @@ input,textarea,select,button{font-size:16px}
 .network-comment-form{display:flex;gap:8px;margin-top:12px;}
 .network-comment-form input{flex:1;min-width:0;}
 @media(max-width:560px){.network-comment-form{flex-direction:column;}.network-comment-form .primary-button{width:100%;}}
+
+
+/* Shared WORKLY navigation */
+.workly-app-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding:0 clamp(18px,4vw,56px);background:var(--surface, #fff);border-bottom:1px solid var(--border,rgba(128,128,128,.2));}
+.workly-nav-brand{display:flex;align-items:center;flex:0 0 auto;}
+.workly-nav-brand img{display:block;width:124px;height:auto;max-height:42px;object-fit:contain;}
+.workly-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,34px);flex:1;}
+.workly-nav-links a,.workly-nav-actions>a{color:var(--text-soft,var(--foreground));text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;}
+.workly-nav-links a{padding:26px 0;border-bottom:2px solid transparent;}
+.workly-nav-links a.active{color:var(--text,var(--foreground));border-color:var(--brand,#2563eb);}
+.workly-nav-actions{display:flex;align-items:center;gap:16px;flex:0 0 auto;}
+.workly-nav-profile{display:flex;align-items:center;gap:9px;}
+.workly-nav-profile img,.workly-nav-profile>span{width:30px;height:30px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--surface-muted,#eee);font-size:13px;}
+.workly-nav-join{padding:10px 15px;border-radius:9px;background:var(--brand,#2563eb);color:#fff!important;}
+.workly-nav-menu-button{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:10px;background:transparent;color:var(--text,var(--foreground));}
+.workly-mobile-menu{display:none;}
+@media(max-width:760px){
+ .workly-app-nav{min-height:64px;padding:0 16px;gap:12px;}
+ .workly-nav-brand img{width:108px;}
+ .workly-nav-links{display:none;}
+ .workly-nav-actions{margin-left:auto;gap:10px;}
+ .workly-nav-actions>a{display:none;}
+ .workly-nav-menu-button{display:flex;}
+ .workly-mobile-menu{position:absolute;top:calc(100% + 1px);left:0;right:0;display:grid;gap:0;padding:8px 16px 14px;background:var(--surface,#fff);border-bottom:1px solid var(--border,rgba(128,128,128,.2));box-shadow:0 12px 24px rgba(0,0,0,.08);}
+ .workly-mobile-menu a{padding:13px 8px;color:var(--text,var(--foreground));text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid var(--border,rgba(128,128,128,.12));}
+ .workly-mobile-menu a:last-child{border-bottom:0;}
+ .workly-mobile-menu a.active{color:var(--brand,#2563eb);}
+}
