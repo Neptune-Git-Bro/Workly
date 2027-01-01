@@ -20,7 +20,6 @@ export function AppNavigation() {
   const [account, setAccount] = useState<Account>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  if (pathname === "/" || pathname === "/login" || pathname === "/signup") return null;
 
   useEffect(() => {
     let active = true;
@@ -35,6 +34,8 @@ export function AppNavigation() {
   }, []);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+
+  if (pathname === "/" || pathname === "/login" || pathname === "/signup") return null;
 
   return (
     <header className="workly-app-nav">
@@ -52,7 +53,6 @@ export function AppNavigation() {
       {menuOpen && <nav className="workly-mobile-menu" aria-label="Mobile navigation">
         {links.map((item) => <Link key={item.href} href={item.href} className={pathname === item.href ? "active" : ""}>{item.label}</Link>)}
         {account ? <Link href={"/people/" + account.id}>My profile</Link> : <><Link href="/login">Sign in</Link><Link href="/signup">Create account</Link></>}
-        <div className="workly-mobile-menu-theme"><span>Appearance</span><ThemeToggle /></div>
         <Link href="/employer/dashboard">Employer dashboard</Link>
         <Link href="/employer/jobs/new">Post a job</Link>
       </nav>}
