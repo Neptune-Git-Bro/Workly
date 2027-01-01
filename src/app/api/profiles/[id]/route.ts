@@ -30,6 +30,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     if (!profile || (profile.profile_visibility === "private" && profile.id !== session.user.id)) {
       return Response.json({ error: "This profile is private or no longer available." }, { status: 404 });
     }
+    const [skills, experience, education] = await Promise.all([
+      sql`SELECT id, name FROM public.profile_skills WHERE user_id = ${id} ORDER BY sort_order, created_at`,
+      sql`SELECT id, job_title, company, location, employment_type, start_date, end_date, is_current, description FROM public.profile_experience WHERE user_id = ${id} ORDER BY sort_order, start_date DESC NULLS LAST, created_at DESC`,
+      sql`SELECT id, institution, qualification, field_of_study, start_year, end_year, description FROM public.profile_education WHERE user_id = ${id} ORDER BY sort_order, start_year DESC NULLS LAST, created_at DESC`
+    ]);
     const posts = await sql`
       SELECT id, content, created_at
       FROM public.career_posts
@@ -37,7 +42,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       ORDER BY created_at DESC
       LIMIT 30
     `;
-    return Response.json({ profile, posts, viewerId: session.user.id });
+    return Response.json({ profile, posts, skills, experience, education, viewerId: session.user.id });
   } catch {
     return Response.json({ error: "We couldn't load this profile. Please try again." }, { status: 500 });
   }
