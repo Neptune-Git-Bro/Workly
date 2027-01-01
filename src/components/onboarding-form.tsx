@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2 } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Globe2, Camera, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type Profile = {
@@ -16,6 +16,23 @@ type Profile = {
   profile_visibility: string;
 };
 
+async function prepareAvatar(file: File): Promise<string> {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG or WEBP image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Your image must be smaller than 5 MB.");
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("This image could not be prepared.");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const data = canvas.toDataURL("image/jpeg", 0.78);
+  if (data.length > 700000) throw new Error("That image is still too large. Choose a smaller image.");
+  return data;
+}
+
 export function OnboardingForm() {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -25,6 +42,9 @@ export function OnboardingForm() {
   const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [profileVisibility, setProfileVisibility] = useState("public");
+  const [imageBusy, setImageBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -48,6 +68,8 @@ export function OnboardingForm() {
         setLocation(data.profile?.location || "");
         setBio(data.profile?.bio || "");
         setWebsiteUrl(data.profile?.website_url || "");
+        setAvatarUrl(data.profile?.avatar_url || data.user?.image || "");
+        setProfileVisibility(data.profile?.profile_visibility || "public");
       })
       .catch((err) => { if (active) setError(err instanceof Error ? err.message : "Could not load your profile."); })
       .finally(() => { if (active) setLoading(false); });
@@ -63,7 +85,7 @@ export function OnboardingForm() {
       const response = await fetch("/api/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ headline, location, bio, websiteUrl }),
+        body: JSON.stringify({ headline, location, bio, websiteUrl, avatarUrl, profileVisibility }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not save your profile.");
@@ -75,6 +97,15 @@ export function OnboardingForm() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function chooseAvatar(file?: File) {
+    if (!file) return;
+    setImageBusy(true);
+    setError("");
+    try { setAvatarUrl(await prepareAvatar(file)); }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not prepare that image."); }
+    finally { setImageBusy(false); }
   }
 
   const isEmployer = profile?.account_type === "employer";
@@ -95,8 +126,17 @@ export function OnboardingForm() {
           {loading ? <div className="onboarding-loading">Loading your profile…</div> : (
             <form className="onboarding-form" onSubmit={saveProfile}>
               <div className="onboarding-identity">
-                <div className="onboarding-avatar">{name.slice(0, 1).toUpperCase() || "W"}</div>
-                <div><strong>{name}</strong><span>{email}</span><small>{isEmployer ? "Employer account" : "Professional account"}</small></div>
+                <div className="onboarding-avatar" style={{ overflow: "hidden", padding: 0 }}>
+                  {avatarUrl ? <img src={avatarUrl} alt="Profile preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : name.slice(0, 1).toUpperCase() || "W"}
+                </div>
+                <div className="onboarding-identity-details"><strong>{name}</strong><span>{email}</span><small>{isEmployer ? "Employer account" : "Professional account"}</small>
+                  <div className="onboarding-avatar-actions">
+                    <label className="onboarding-image-button"><Camera size={15} />{imageBusy ? "Preparing…" : avatarUrl ? "Change photo" : "Upload photo"}
+                      <input type="file" accept="image/jpeg,image/png,image/webp" disabled={imageBusy} onChange={(event) => { void chooseAvatar(event.target.files?.[0]); event.currentTarget.value = ""; }} />
+                    </label>
+                    {avatarUrl && <button type="button" className="onboarding-image-remove" onClick={() => setAvatarUrl("")}><X size={14} /> Remove</button>}
+                  </div>
+                </div>
               </div>
 
               <div className="onboarding-field">
@@ -119,6 +159,14 @@ export function OnboardingForm() {
               <div className="onboarding-field">
                 <label htmlFor="website">Website or portfolio <span>Optional</span></label>
                 <input id="website" type="url" value={websiteUrl} onChange={(event) => setWebsiteUrl(event.target.value)} placeholder="https://yourwebsite.com" />
+              </div>
+              <div className="onboarding-field">
+                <label htmlFor="visibility">Who can see your profile?</label>
+                <select id="visibility" value={profileVisibility} onChange={(event) => setProfileVisibility(event.target.value)}>
+                  <option value="public">Everyone on WORKLY</option>
+                  <option value="members">Signed in members</option>
+                  <option value="private">Only me</option>
+                </select>
               </div>
 
               {error && <p className="onboarding-alert error" role="alert">{error}</p>}
