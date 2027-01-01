@@ -13,6 +13,7 @@ The initial application foundation is being built for the Gemini New Year Virtua
 - Next.js App Router
 - React and TypeScript
 - Tailwind CSS
+- Cloudflare Workers with the OpenNext adapter
 - PostgreSQL with Drizzle ORM (planned)
 - Google Gemini API (planned)
 
@@ -36,3 +37,21 @@ Copy `.env.example` to `.env.local` and provide values as integrations are added
 - Light, dark, and system theme support.
 - Human-led hiring decisions.
 - Secure server-side integrations and evidence-based AI assistance.
+
+## Cloudflare deployment
+
+WORKLY is configured for Cloudflare Workers using the OpenNext adapter.
+
+```bash
+npm install
+npm run cf:build
+npm run cf:preview
+```
+
+To deploy from an authenticated environment:
+
+```bash
+npm run cf:deploy
+```
+
+The Cloudflare Worker is named `workly`. Generated build output and local secrets are excluded from Git.
