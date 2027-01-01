@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { AppNavigation } from "@/components/app-navigation";
 
 type Profile = {
   id: string; name: string; image: string | null; account_type: string; username: string | null;
@@ -74,7 +73,6 @@ export default function ProfessionalProfilePage() {
 
   return (
     <main className="public-profile-page">
-      <AppNavigation />
       <div className="public-profile-layout">
         {loading ? <div className="panel">Loading profile…</div> : profile ? <>
           <section className="public-profile-card">
