@@ -9,6 +9,43 @@ type AuthFormProps = {
   mode: "login" | "signup";
 };
 
+type PasswordInputProps = {
+    id: string;
+    value: string;
+    onChange: (value: string) => void;
+    visible: boolean;
+    onToggle: () => void;
+    label: string;
+    autoComplete: string;
+  };
+
+function PasswordInput(props: PasswordInputProps) {
+    return (
+      <div className="auth-password-input">
+        <input
+          id={id}
+          name={id}
+          type={visible ? "text" : "password"}
+          autoComplete={autoComplete}
+          minLength={8}
+          placeholder={label}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          required
+        />
+        <button
+          className="auth-password-toggle"
+          type="button"
+          onClick={onToggle}
+          aria-label={visible ? "Hide password" : "Show password"}
+          aria-pressed={visible}
+        >
+          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
+    );
+  }
+
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const isSignup = mode === "signup";
@@ -101,40 +138,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const passwordStrongEnough = password.length >= 8;
   const passwordsMatch = password.length > 0 && password === confirmPassword;
 
-  function PasswordInput({ id, value, onChange, visible, onToggle, label, autoComplete }: {
-    id: string;
-    value: string;
-    onChange: (value: string) => void;
-    visible: boolean;
-    onToggle: () => void;
-    label: string;
-    autoComplete: string;
-  }) {
-    return (
-      <div className="auth-password-input">
-        <input
-          id={id}
-          name={id}
-          type={visible ? "text" : "password"}
-          autoComplete={autoComplete}
-          minLength={8}
-          placeholder={label}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          required
-        />
-        <button
-          className="auth-password-toggle"
-          type="button"
-          onClick={onToggle}
-          aria-label={visible ? "Hide password" : "Show password"}
-          aria-pressed={visible}
-        >
-          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
-        </button>
-      </div>
-    );
-  }
+
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
