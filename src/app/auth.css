@@ -89,3 +89,15 @@
   .auth-field{gap:8px}
   .auth-field input,.auth-field select{height:50px}
 }
+
+
+/* Clean authentication layout without redundant logo or back navigation */
+.auth-page{padding-top:clamp(28px,6vh,64px)}
+.auth-top{display:none}
+.auth-layout{padding-top:clamp(30px,7vh,72px);padding-bottom:clamp(30px,7vh,72px)}
+.auth-intro{padding-left:clamp(0px,2vw,24px)}
+@media(max-width:760px){
+ .auth-page{padding:28px 18px 0}
+ .auth-layout{padding:24px 0 40px}
+ .auth-card{max-width:500px}
+}
