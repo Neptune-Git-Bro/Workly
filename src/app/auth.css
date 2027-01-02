@@ -49,3 +49,15 @@
 .auth-intro-logo{width:76px;height:76px;padding:0;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(15,23,42,.10)}
 .auth-intro-logo img{width:64px;height:64px;object-fit:cover;object-position:center;border-radius:50%;background:#fff}
 @media(max-width:760px){.auth-brand{width:58px;height:58px;min-width:58px}.auth-brand img{width:50px;height:50px}}
+
+
+/* Password visibility and confirmation controls */
+.auth-password-input{position:relative;display:flex;align-items:center}
+.auth-password-input input{padding-right:48px}
+.auth-password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--text-muted);cursor:pointer}
+.auth-password-toggle:hover{background:var(--page);color:var(--text)}
+.auth-password-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.auth-password-hint{font-size:10px;line-height:1.4;color:var(--text-muted);margin:0}
+.auth-password-hint.is-valid{color:var(--success)}
+.auth-password-hint.is-invalid{color:#d94b4b}
+.auth-submit:disabled{opacity:.55;cursor:not-allowed}
