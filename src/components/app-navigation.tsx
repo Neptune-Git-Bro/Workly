@@ -73,6 +73,8 @@ export function AppNavigation() {
   const profileActive = pathname === "/profile" || pathname.startsWith("/people/");
   const profileHref = "/profile";
 
+  if (pathname === "/login" || pathname === "/signup" || pathname === "/forgot-password") return null;
+
   return (
     <>
       <header className="workly-app-nav">
