@@ -1,6 +1,13 @@
+import Link from "next/link";
+
 export function AuthShell({ children, title, description }: { children: React.ReactNode; title: string; description: string }) {
   return (
     <main className="auth-page">
+      <header className="auth-top">
+        <Link href="/" className="auth-brand" aria-label="WORKLY home">
+          <img src="/workly-logo.jpg" alt="WORKLY" />
+        </Link>
+      </header>
       <div className="auth-layout">
         <section className="auth-intro">
           <p className="auth-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
