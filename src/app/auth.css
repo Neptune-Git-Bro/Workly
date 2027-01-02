@@ -93,7 +93,7 @@
 
 /* Clean authentication layout without redundant logo or back navigation */
 .auth-page{padding-top:clamp(28px,6vh,64px)}
-.auth-top{display:none}
+.auth-top{display:flex;flex:0 0 76px}
 .auth-layout{padding-top:clamp(30px,7vh,72px);padding-bottom:clamp(30px,7vh,72px)}
 .auth-intro{padding-left:clamp(0px,2vw,24px)}
 @media(max-width:760px){
