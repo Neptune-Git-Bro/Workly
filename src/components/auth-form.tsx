@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 
 type AuthFormProps = {
@@ -14,9 +15,12 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [accountType, setAccountType] = useState<"job-seeker" | "employer">("job-seeker");
   const [code, setCode] = useState("");
-  const [step, setStep] = useState<"form" | "verify">( "form");
+  const [step, setStep] = useState<"form" | "verify">("form");
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -50,16 +54,20 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
 
       if (isSignup) {
+        if (password !== confirmPassword) {
+          setError("Your passwords do not match. Please check them and try again.");
+          return;
+        }
         await authClient.signUp.email({
           name: name.trim(),
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
           password,
         });
         setStep("verify");
         setMessage("We sent a verification code to your email. Enter it below to finish creating your account.");
       } else {
         await authClient.signIn.email({
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
           password,
         });
         await ensureProfile("job-seeker");
@@ -88,6 +96,44 @@ export function AuthForm({ mode }: AuthFormProps) {
     } finally {
       setPending(false);
     }
+  }
+
+  const passwordStrongEnough = password.length >= 8;
+  const passwordsMatch = password.length > 0 && password === confirmPassword;
+
+  function PasswordInput({ id, value, onChange, visible, onToggle, label, autoComplete }: {
+    id: string;
+    value: string;
+    onChange: (value: string) => void;
+    visible: boolean;
+    onToggle: () => void;
+    label: string;
+    autoComplete: string;
+  }) {
+    return (
+      <div className="auth-password-input">
+        <input
+          id={id}
+          name={id}
+          type={visible ? "text" : "password"}
+          autoComplete={autoComplete}
+          minLength={8}
+          placeholder={label}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          required
+        />
+        <button
+          className="auth-password-toggle"
+          type="button"
+          onClick={onToggle}
+          aria-label={visible ? "Hide password" : "Show password"}
+          aria-pressed={visible}
+        >
+          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -143,9 +189,33 @@ export function AuthForm({ mode }: AuthFormProps) {
               <label htmlFor="password">{isSignup ? "Create password" : "Password"}</label>
               {!isSignup && <a href="/forgot-password">Forgot password?</a>}
             </div>
-            <input id="password" name="password" type="password" autoComplete={isSignup ? "new-password" : "current-password"} minLength={8} placeholder={isSignup ? "At least 8 characters" : "Enter your password"} value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <PasswordInput
+              id="password"
+              value={password}
+              onChange={setPassword}
+              visible={showPassword}
+              onToggle={() => setShowPassword((current) => !current)}
+              label={isSignup ? "At least 8 characters" : "Enter your password"}
+              autoComplete={isSignup ? "new-password" : "current-password"}
+            />
+            {isSignup && <p className={passwordStrongEnough ? "auth-password-hint is-valid" : "auth-password-hint"}>{passwordStrongEnough ? "Password length looks good." : "Use at least 8 characters."}</p>}
           </div>
-          <button className="auth-submit" type="submit" disabled={pending}>
+          {isSignup && (
+            <div className="auth-field">
+              <label htmlFor="confirmPassword">Confirm password</label>
+              <PasswordInput
+                id="confirmPassword"
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+                visible={showConfirmPassword}
+                onToggle={() => setShowConfirmPassword((current) => !current)}
+                label="Enter your password again"
+                autoComplete="new-password"
+              />
+              {confirmPassword.length > 0 && <p className={passwordsMatch ? "auth-password-hint is-valid" : "auth-password-hint is-invalid"}>{passwordsMatch ? "Passwords match." : "Passwords do not match."}</p>}
+            </div>
+          )}
+          <button className="auth-submit" type="submit" disabled={pending || (isSignup && (!passwordStrongEnough || !passwordsMatch))}>
             {pending ? (isSignup ? "Creating account..." : "Signing in...") : (isSignup ? "Create account" : "Sign in")}
           </button>
           {isSignup && <p className="auth-legal">By continuing, you agree to WORKLY's Terms of Service and Privacy Policy.</p>}
