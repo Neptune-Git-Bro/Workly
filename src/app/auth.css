@@ -61,3 +61,31 @@
 .auth-password-hint.is-valid{color:var(--success)}
 .auth-password-hint.is-invalid{color:#d94b4b}
 .auth-submit:disabled{opacity:.55;cursor:not-allowed}
+
+
+/* More readable authentication typography on desktop and mobile */
+.auth-back{font-size:14px}
+.auth-kicker{font-size:12px}
+.auth-intro>p:not(.auth-kicker){font-size:16px}
+.auth-proof{font-size:13px}
+.auth-card-heading h2{font-size:26px}
+.auth-card-heading p{font-size:14px}
+.auth-field label{font-size:14px}
+.auth-field input,.auth-field select{height:48px;font-size:16px;padding-left:14px;padding-right:14px}
+.auth-password-input input{padding-right:50px}
+.auth-password-row a,.auth-switch a{font-size:13px}
+.auth-submit{height:49px;font-size:14px}
+.auth-legal{font-size:12px;line-height:1.65}
+.auth-switch{font-size:13px}
+.auth-message,.auth-error{font-size:13px}
+.auth-secondary{height:44px;font-size:13px}
+.auth-password-hint{font-size:12px}
+.auth-footer{font-size:12px}
+@media(max-width:760px){
+  .auth-card{padding:24px 20px}
+  .auth-card-heading h2{font-size:25px}
+  .auth-card-heading p{font-size:14px}
+  .auth-form{gap:17px}
+  .auth-field{gap:8px}
+  .auth-field input,.auth-field select{height:50px}
+}
