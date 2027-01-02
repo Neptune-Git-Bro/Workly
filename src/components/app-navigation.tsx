@@ -11,7 +11,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 type Account = { id: string; name: string; image: string | null; accountType: string } | null;
 const links = [
   { label: "Home", href: "/", icon: Home },
-  { label: "Jobs", href: "/#jobs", icon: BriefcaseBusiness },
+  { label: "Jobs", href: "/jobs", icon: BriefcaseBusiness },
   { label: "Network", href: "/network", icon: Users },
   { label: "My career", href: "/career", icon: LayoutDashboard },
 ];
@@ -67,7 +67,7 @@ export function AppNavigation() {
   }, [account]);
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href === "/#jobs") return pathname === "/" && typeof window !== "undefined" && window.location.hash === "#jobs";
+    
     return pathname === href || pathname.startsWith(href + "/");
   };
   const profileActive = pathname === "/profile" || pathname.startsWith("/people/");
@@ -123,12 +123,12 @@ export function AppNavigation() {
       <nav className="workly-mobile-bottom-nav" aria-label="Primary navigation">
         {[
           { label: "Home", href: "/", icon: Home },
-          { label: "Jobs", href: "/#jobs", icon: BriefcaseBusiness },
+          { label: "Jobs", href: "/jobs", icon: BriefcaseBusiness },
           { label: "Network", href: "/network", icon: Users },
           { label: "Career", href: "/career", icon: LayoutDashboard },
           { label: "Profile", href: profileHref, icon: UserRound },
         ].map(({label,href,icon:Icon}) => {
-          const active = href === "/" ? pathname === "/" : href === "/#jobs" ? false : href === profileHref ? profileActive : pathname === href || pathname.startsWith(href + "/");
+          const active = href === "/" ? pathname === "/" : href === profileHref ? profileActive : pathname === href || pathname.startsWith(href + "/");
           return <Link key={label} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}><Icon size={19}/><span>{label}</span></Link>;
         })}
       </nav>
