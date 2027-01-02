@@ -20,7 +20,8 @@ type PasswordInputProps = {
   };
 
 function PasswordInput(props: PasswordInputProps) {
-    return (
+  const { id, value, onChange, visible, onToggle, label, autoComplete } = props;
+  return (
       <div className="auth-password-input">
         <input
           id={id}
